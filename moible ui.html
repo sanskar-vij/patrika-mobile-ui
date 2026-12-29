@@ -784,10 +784,10 @@
         subFilters: [
           { key: "all", label: "All Weddings", fullLabel: "All Weddings" },
           { key: "hindu", label: "Hindu", fullLabel: "Hindu Wedding" },
+          { key: "south-indian", label: "South-Indian", fullLabel: "South-Indian Wedding" },
           { key: "sikh", label: "Sikh", fullLabel: "Sikh Wedding" },
           { key: "christian", label: "Christian", fullLabel: "Christian Wedding" },
           { key: "muslim", label: "Muslim", fullLabel: "Muslim Wedding" },
-          { key: "south-indian", label: "South-Indian", fullLabel: "South-Indian Wedding" },
           { key: "haldi-mehendi", label: "Haldi & Mehendi", fullLabel: "Haldi & Mehendi" },
           { key: "engagement", label: "Engagement", fullLabel: "Engagement & Roka" },
           { key: "reception", label: "Reception", fullLabel: "Reception & Cocktail" },
@@ -823,18 +823,18 @@
       {
         key: "festivals",
         label: "Festivals",
-        fullLabel: "Festivals & Art",
+        fullLabel: "Festivals & Celebrations",
         img: CAROUSEL[9],
         subFilters: [
           { key: "all", label: "All Festivals", fullLabel: "All Festivals" },
-          { key: "diwali", label: "Diwali", fullLabel: "Diwali & Lakshmi Pooja" },
-          { key: "holi", label: "Holi", fullLabel: "Holi Celebration" },
+          { key: "christmas", label: "Christmas", fullLabel: "Christmas" },
+          { key: "new-year", label: "New Year", fullLabel: "New Year" },
+          { key: "diwali", label: "Diwali", fullLabel: "Diwali" },
+          { key: "holi", label: "Holi", fullLabel: "Holi" },
           { key: "navratri", label: "Navratri", fullLabel: "Navratri & Durga Puja" },
           { key: "ganesh-puja", label: "Ganesh Puja", fullLabel: "Ganesh Chaturthi" },
           { key: "eid", label: "Eid", fullLabel: "Eid & Ramadan" },
-          { key: "christmas", label: "Christmas", fullLabel: "Christmas" },
-          { key: "new-year", label: "New Year", fullLabel: "New Year & Eve" },
-          { key: "art-festival", label: "Art Festival", fullLabel: "Art & Cultural Festival" }
+          { key: "art-festival", label: "Art Festival", fullLabel: "Art Festival" }
         ]
       },
       {
@@ -854,35 +854,35 @@
       }
     ];
 
-    // Complete 22-template catalogue synced directly from index.html with convertible event mappings
+    // Complete 22-template catalogue synced authentically from index.html (no random/forced category assignments)
     const TEMPLATES = [
-      // Wedding Website Invites (13)
-      { id: "coastal", slug: "coastal-wedding-express", title: "Coastal Wedding Express", singleEvent: true, convertNote: "Adapts cleanly as a 1-page Silver Anniversary, Adults Birthday, Cocktail, or Reunion invite.", mainCats: ["wedding", "birthday", "anniversary", "events"], subCats: ["save-the-date", "engagement", "adults", "silver-25", "vow-renewal", "cocktail", "retirement", "reunion"], categoryLabel: "Save the date", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: "https://patrikastudio.com/invites/websites/coastal-wedding-express/thumbnails/4935a568-480.webp", desc: "Personalised wedding website at yournames.patrikastudio.com with countdown timer, Google Maps, background music, and instant WhatsApp RSVPs." },
-      { id: "devprayag", slug: "devprayag-wedding-invitation", title: "Devprayag Wedding Invitation", singleEvent: false, convertNote: "Also customizable for Grandparents' 70th/80th, Golden Anniversary, Diwali Pooja, or Naming ceremony.", mainCats: ["wedding", "birthday", "anniversary", "festivals", "events"], subCats: ["hindu", "grandparents", "golden-50", "diwali", "ganesh-puja", "housewarming", "naming-mundan"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "Popular", img: "https://patrikastudio.com/invites/websites/devprayag-wedding-invitation/thumbnails/a9de009b-480.webp", desc: "Sacred riverfront aesthetic built for multi-ceremony Hindu weddings. Update timings anytime or adapt for Poojas & milestones." },
-      { id: "royaltemple", slug: "royal-temple-wedding-invitation", title: "Royal Temple Wedding Invitation", singleEvent: false, convertNote: "Richly suited for Vow Renewal, Navratri, Ganesh Chaturthi, or traditional Mundan ceremonies.", mainCats: ["wedding", "anniversary", "festivals", "events"], subCats: ["south-indian", "vow-renewal", "navratri", "ganesh-puja", "naming-mundan"], categoryLabel: "South-Indian Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "South-Indian", img: CAROUSEL[2], desc: "Majestic gopuram architecture, golden detailing, and sacred Muhurtham itinerary designed for traditional South-Indian celebrations." },
-      { id: "crimsonpalace", slug: "the-crimson-palace", title: "The Crimson Palace", singleEvent: false, convertNote: "Adaptable for Anniversary Dinner, Navratri Garba night, or Ganesh Chaturthi festivities.", mainCats: ["wedding", "anniversary", "festivals"], subCats: ["hindu", "reception", "milestone-dinner", "navratri", "ganesh-puja"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: CAROUSEL[10], desc: "Regal crimson floral aesthetics with ceremony-wise event timelines, one-tap Google Maps, and instant WhatsApp RSVP capture." },
-      { id: "royalpalaceweb", slug: "the-royal-palace", title: "The Royal Palace", singleEvent: false, convertNote: "Also converts into a Golden 50th Anniversary or grand Retirement celebration site.", mainCats: ["wedding", "anniversary", "events"], subCats: ["hindu", "reception", "golden-50", "retirement"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "Heritage", img: CAROUSEL[14], desc: "Grand heritage palace archway website crafted for royal destination weddings and milestone celebrations." },
-      { id: "courtyard", slug: "the-courtyard-celebrations", title: "The Courtyard Celebrations", singleEvent: true, convertNote: "Single-invite ready for Haldi, Holi garden parties, Adults Birthday, Baby Shower, or Griha Pravesh.", mainCats: ["wedding", "birthday", "anniversary", "festivals", "events"], subCats: ["hindu", "haldi-mehendi", "engagement", "adults", "milestone-dinner", "holi", "art-festival", "housewarming", "baby-shower"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: CAROUSEL[3], desc: "Sunlit floral courtyard pavilions ideal for daytime Mehendi, Haldi, Holi, Baby Showers, and garden gatherings." },
-      { id: "vivaah", slug: "vivaah", title: "Vivaah", singleEvent: false, convertNote: "Traditional motif also converts for Golden Anniversary, Diwali Pooja, or Ganesh Puja.", mainCats: ["wedding", "anniversary", "festivals"], subCats: ["hindu", "golden-50", "diwali", "ganesh-puja"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "Classic", img: CAROUSEL[13], desc: "Timeless Indian wedding invitation website celebrating sacred pheras with background music and photo gallery." },
-      { id: "mangaljyoti", slug: "mangal-jyoti", title: "Mangal Jyoti", singleEvent: true, convertNote: "Single-invite ready for Diwali, Navratri, Griha Pravesh, Mundan, or Grandparents' milestones.", mainCats: ["wedding", "birthday", "festivals", "events"], subCats: ["hindu", "haldi-mehendi", "grandparents", "diwali", "navratri", "housewarming", "naming-mundan"], categoryLabel: "Hindu & Diwali", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: CAROUSEL[9], desc: "Auspicious diya-lit golden frame design symbolizing warmth for weddings, Diwali, Navratri & Griha Pravesh." },
-      { id: "christmas", slug: "christmas-digital-invite", title: "Christmas Digital Invite", singleEvent: true, convertNote: "Single-event website designed for Christmas parties, winter get-togethers, and holiday dinners.", mainCats: ["wedding", "festivals"], subCats: ["christian", "christmas"], categoryLabel: "Christmas & Christian", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Live Edit", badge: "60% OFF", img: "https://patrikastudio.com/invites/websites/christmas-digital-invite/thumbnails/fe53fedf-480.webp", desc: "Festive interactive digital invitation website ready to customise and share with one link on WhatsApp." },
-      { id: "christmas02", slug: "christmas-invite-02", title: "Christmas Invite 02", singleEvent: true, convertNote: "Single-event winter celebration website with custom itinerary, countdown, and RSVP routing.", mainCats: ["wedding", "festivals"], subCats: ["christian", "christmas"], categoryLabel: "Christmas & Christian", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Live Edit", badge: "Seasonal", img: CAROUSEL[7], desc: "Winter celebration digital website invite with custom itinerary, countdown timer, and instant RSVP routing." },
-      { id: "newyear2027", slug: "new-year-party-2027", title: "New Year Party 2027", singleEvent: true, convertNote: "Single-invite ready for New Year's Eve, Teens/Adults Birthday, Cocktail night, or Reunion.", mainCats: ["birthday", "festivals", "events"], subCats: ["teens", "adults", "new-year", "cocktail", "reunion"], categoryLabel: "New Year & Party", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "Interactive Website", badge: "Party", img: CAROUSEL[11], desc: "Celebrate in style with an interactive countdown, dress code notes, venue map, and instant WhatsApp guest list." },
-      { id: "nightstars", slug: "new-year-under-the-stars", title: "A Night Under the Stars", singleEvent: true, convertNote: "Single-invite ready for Eid evening galas, Milestone Dinner, Adults/Teens Birthday, or Cocktail party.", mainCats: ["wedding", "birthday", "anniversary", "festivals", "events"], subCats: ["reception", "teens", "adults", "milestone-dinner", "eid", "new-year", "cocktail"], categoryLabel: "Evening & Parties", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "Interactive Website", badge: "Evening", img: CAROUSEL[12], desc: "Starlit soirée web invitation with midnight palette, soundtrack, and seamless Google Maps directions." },
-      { id: "hogwarts", slug: "hogwarts-party", title: "Hogwarts Party", singleEvent: true, convertNote: "Single-invite ready for Kids & Teens Theme Birthdays or fun college/school Reunions.", mainCats: ["birthday", "events"], subCats: ["kids", "teens", "reunion"], categoryLabel: "Birthday & Parties", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "Interactive Website", badge: "Birthday", img: "https://patrikastudio.com/invites/websites/hogwarts-party/thumbnails/6e096400-480.webp", desc: "Themed interactive birthday & party web invite with custom event details, countdown, and instant WhatsApp RSVP tracking." },
+      // Website Invites (13)
+      { id: "coastal", slug: "coastal-wedding-express", title: "Coastal Wedding Express", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: [], categoryLabel: "Wedding Website", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: "https://patrikastudio.com/invites/websites/coastal-wedding-express/thumbnails/4935a568-480.webp", desc: "Personalised wedding website at yournames.patrikastudio.com with countdown timer, Google Maps, background music, and instant WhatsApp RSVPs." },
+      { id: "devprayag", slug: "devprayag-wedding-invitation", title: "Devprayag Wedding Invitation", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "Popular", img: "https://patrikastudio.com/invites/websites/devprayag-wedding-invitation/thumbnails/a9de009b-480.webp", desc: "Sacred riverfront aesthetic built for multi-ceremony Hindu weddings with event itinerary, music, and WhatsApp RSVPs." },
+      { id: "royaltemple", slug: "royal-temple-wedding-invitation", title: "Royal Temple Wedding Invitation", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["south-indian"], categoryLabel: "South-Indian Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "South-Indian", img: CAROUSEL[2], desc: "Majestic gopuram architecture, golden detailing, and sacred Muhurtham itinerary designed for traditional South-Indian celebrations." },
+      { id: "crimsonpalace", slug: "the-crimson-palace", title: "The Crimson Palace", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: CAROUSEL[10], desc: "Regal crimson floral aesthetics with ceremony-wise event timelines, one-tap Google Maps, and instant WhatsApp RSVP capture." },
+      { id: "royalpalaceweb", slug: "the-royal-palace", title: "The Royal Palace", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "Heritage", img: CAROUSEL[14], desc: "Grand heritage palace archway website crafted for royal Indian destination weddings." },
+      { id: "courtyard", slug: "the-courtyard-celebrations", title: "The Courtyard Celebrations", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: CAROUSEL[3], desc: "Sunlit floral courtyard pavilions ideal for Hindu wedding ceremonies, Google Maps directions, and WhatsApp RSVPs." },
+      { id: "vivaah", slug: "vivaah", title: "Vivaah", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "Classic", img: CAROUSEL[13], desc: "Timeless Indian wedding invitation website celebrating sacred pheras with background music and photo gallery." },
+      { id: "mangaljyoti", slug: "mangal-jyoti", title: "Mangal Jyoti", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Subdomain", badge: "60% OFF", img: CAROUSEL[9], desc: "Auspicious diya-lit golden frame wedding website crafted for traditional Hindu celebrations." },
+      { id: "christmas", slug: "christmas-digital-invite", title: "Christmas Digital Invite", singleEvent: true, convertNote: "Single-event digital invitation website built for Christmas celebrations.", mainCats: ["festivals"], subCats: ["christmas"], categoryLabel: "Christmas", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Live Edit", badge: "60% OFF", img: "https://patrikastudio.com/invites/websites/christmas-digital-invite/thumbnails/fe53fedf-480.webp", desc: "Festive interactive digital invitation website ready to customise and share with one link on WhatsApp." },
+      { id: "christmas02", slug: "christmas-invite-02", title: "Christmas Invite 02", singleEvent: true, convertNote: "Single-event winter celebration website with custom itinerary, countdown, and RSVP routing.", mainCats: ["festivals"], subCats: ["christmas"], categoryLabel: "Christmas", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "WhatsApp RSVP · Live Edit", badge: "Seasonal", img: CAROUSEL[7], desc: "Winter celebration digital website invite with custom itinerary, countdown timer, and instant RSVP routing." },
+      { id: "newyear2027", slug: "new-year-party-2027", title: "New Year Party 2027", singleEvent: true, convertNote: "Single-event party website with interactive countdown, dress code, and WhatsApp RSVP.", mainCats: ["festivals"], subCats: ["new-year"], categoryLabel: "New Year", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "Interactive Website", badge: "Party", img: CAROUSEL[11], desc: "Celebrate in style with an interactive countdown, dress code notes, venue map, and instant WhatsApp guest list." },
+      { id: "nightstars", slug: "new-year-under-the-stars", title: "A Night Under the Stars", singleEvent: true, convertNote: "Single-event New Year evening website with soundtrack and Google Maps directions.", mainCats: ["festivals"], subCats: ["new-year"], categoryLabel: "New Year", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "Interactive Website", badge: "New Year", img: CAROUSEL[12], desc: "Starlit New Year soirée web invitation with midnight palette, soundtrack, and seamless Google Maps directions." },
+      { id: "hogwarts", slug: "hogwarts-party", title: "Hogwarts Party", singleEvent: true, convertNote: "Single-event birthday & theme party web invite with custom details and WhatsApp RSVP.", mainCats: ["birthday"], subCats: ["kids", "teens"], categoryLabel: "Birthday Party", format: "websites", formatLabel: "Website Invite", price: 1599, origPrice: 3999, meta: "Interactive Website", badge: "Birthday", img: "https://patrikastudio.com/invites/websites/hogwarts-party/thumbnails/6e096400-480.webp", desc: "Themed interactive birthday & party web invite with custom event details, countdown, and instant WhatsApp RSVP tracking." },
 
       // Print & Digital Card Templates (5)
-      { id: "leela", slug: "the-leela-palace", title: "The Leela Palace", singleEvent: true, convertNote: "Export individual PNG slides for Golden Anniversary, Art Festival, or Naming invitations.", mainCats: ["wedding", "anniversary", "festivals", "events"], subCats: ["hindu", "golden-50", "art-festival", "naming-mundan"], categoryLabel: "Hindu Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 7, price: 499, origPrice: 999, meta: "7 pages · PDF Download", badge: "7 pages", img: "https://patrikastudio.com/invitation-thumbnails/the-leela-palace/d63cc129-480.webp", desc: "Multi-slide illustrated royal palace invitation suite ready to personalise, export as PDF or PNG, and share offline." },
-      { id: "royal", slug: "the-traditional-royal-palace", title: "The Traditional Royal Palace", singleEvent: true, convertNote: "Single-slide PNG export works great for Grandparents' 75th, Navratri, Griha Pravesh, or Art showcase.", mainCats: ["wedding", "birthday", "festivals", "events"], subCats: ["hindu", "grandparents", "navratri", "art-festival", "housewarming"], categoryLabel: "Hindu Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 5, price: 499, origPrice: 999, meta: "5 pages · PDF Download", badge: "5 pages", img: "https://patrikastudio.com/invitation-thumbnails/the-traditional-royal-palace/1af6dd69-480.webp", desc: "Timeless heritage archway design crafted for printing and effortless WhatsApp family group sharing." },
-      { id: "onelove", slug: "one-love-two-lands", title: "One Love Two Lands", singleEvent: true, convertNote: "Easily adapts into a Silver Anniversary card or NRI Family Reunion invite.", mainCats: ["wedding", "anniversary", "events"], subCats: ["sikh", "engagement", "silver-25", "reunion"], categoryLabel: "Sikh Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 4, price: 499, origPrice: 999, meta: "4 pages · PDF Download", badge: "4 pages", img: "https://patrikastudio.com/invitation-thumbnails/one-love-two-lands/f5295010-480.webp", desc: "Cross-cultural love story multi-slide card suite designed for Anand Karaj and NRI destination celebrations." },
-      { id: "hawamahal", slug: "the-hawa-mahal", title: "The Hawa Mahal", singleEvent: true, convertNote: "Adaptable for Grandparents' Birthday, Diwali, Retirement, or Jaipur Art Festival invites.", mainCats: ["wedding", "birthday", "festivals", "events"], subCats: ["hindu", "grandparents", "diwali", "art-festival", "retirement"], categoryLabel: "Hindu & Art", format: "pdf", formatLabel: "PDF & PNG Card", pages: 7, price: 499, origPrice: 999, meta: "7 pages · PDF Download", badge: "7 pages", img: "https://patrikastudio.com/invitation-thumbnails/the-hawa-mahal/2be09a1d-480.webp", desc: "Jaipur sandstone-inspired 7-slide invitation canvas for grand royal and cultural festival celebrations." },
-      { id: "pichwai", slug: "the-royal-pichwai", title: "The Royal Pichwai", singleEvent: true, convertNote: "Single-invite ready for Art & Pichwai exhibitions, Holi, Haldi, Baby Shower, or Anniversary Dinner.", mainCats: ["wedding", "anniversary", "festivals", "events"], subCats: ["hindu", "haldi-mehendi", "engagement", "milestone-dinner", "holi", "art-festival", "baby-shower"], categoryLabel: "Art & Pichwai", format: "pdf", formatLabel: "PDF & PNG Card", pages: 4, price: 499, origPrice: 999, meta: "4 pages · PDF Download", badge: "4 pages", img: CAROUSEL[5], desc: "Traditional Rajasthani Pichwai art featuring blooming lotus ponds, heritage gardens, and temple arches." },
+      { id: "leela", slug: "the-leela-palace", title: "The Leela Palace", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 7, price: 499, origPrice: 999, meta: "7 pages · PDF Download", badge: "7 pages", img: "https://patrikastudio.com/invitation-thumbnails/the-leela-palace/d63cc129-480.webp", desc: "Multi-slide illustrated royal palace invitation suite ready to personalise, export as PDF or PNG, and share offline." },
+      { id: "royal", slug: "the-traditional-royal-palace", title: "The Traditional Royal Palace", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 5, price: 499, origPrice: 999, meta: "5 pages · PDF Download", badge: "5 pages", img: "https://patrikastudio.com/invitation-thumbnails/the-traditional-royal-palace/1af6dd69-480.webp", desc: "Timeless heritage archway design crafted for printing and effortless WhatsApp family group sharing." },
+      { id: "onelove", slug: "one-love-two-lands", title: "One Love Two Lands", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["sikh"], categoryLabel: "Sikh Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 4, price: 499, origPrice: 999, meta: "4 pages · PDF Download", badge: "4 pages", img: "https://patrikastudio.com/invitation-thumbnails/one-love-two-lands/f5295010-480.webp", desc: "Cross-cultural love story multi-slide card suite designed for Anand Karaj and NRI destination celebrations." },
+      { id: "hawamahal", slug: "the-hawa-mahal", title: "The Hawa Mahal", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 7, price: 499, origPrice: 999, meta: "7 pages · PDF Download", badge: "7 pages", img: "https://patrikastudio.com/invitation-thumbnails/the-hawa-mahal/2be09a1d-480.webp", desc: "Jaipur sandstone-inspired 7-slide invitation canvas for grand royal Indian weddings." },
+      { id: "pichwai", slug: "the-royal-pichwai", title: "The Royal Pichwai", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: ["hindu"], categoryLabel: "Hindu Wedding", format: "pdf", formatLabel: "PDF & PNG Card", pages: 4, price: 499, origPrice: 999, meta: "4 pages · PDF Download", badge: "4 pages", img: CAROUSEL[5], desc: "Traditional Rajasthani Pichwai art featuring blooming lotus ponds, heritage gardens, and temple arches." },
 
       // Premium Invites — Limited Edition (4)
-      { id: "dreamcastle", slug: "the-dream-castle", title: "The Dream Castle", singleEvent: true, convertNote: "Single-invite adaptable for Kids Princess/Prince Birthday, Silver Anniversary, Vow Renewal, or Baby Shower.", mainCats: ["wedding", "birthday", "anniversary", "festivals", "events"], subCats: ["christian", "reception", "kids", "silver-25", "vow-renewal", "christmas", "baby-shower"], categoryLabel: "Christian Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 39, left: 61, meta: "39 / 100 Sold · 61 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/the-dream-castle/5b9e8d0c-480.webp", desc: "Limited-edition illustrated wedding website capped strictly at 100 couples with gilded animations and custom cover." },
-      { id: "moonland", slug: "the-moon-land", title: "The Moon Land", singleEvent: true, convertNote: "Single-invite ready for Eid & Ramadan gatherings, Silver Anniversary, Cocktail night, or Art Festival.", mainCats: ["wedding", "anniversary", "festivals", "events"], subCats: ["muslim", "reception", "silver-25", "eid", "art-festival", "cocktail"], categoryLabel: "Muslim Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 17, left: 83, meta: "17 / 100 Sold · 83 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/the-moon-land/39c64777-480.webp", desc: "Midnight sky luxury experience with glowing botanical detailing, ambient soundtrack, and WhatsApp RSVP tracking." },
-      { id: "rajghat", slug: "the-rajghat", title: "The Rajghat", singleEvent: false, convertNote: "Also converts cleanly into Golden 50th Anniversary, Grandparents' 80th, or Retirement tribute.", mainCats: ["wedding", "birthday", "anniversary", "events"], subCats: ["hindu", "reception", "grandparents", "golden-50", "retirement"], categoryLabel: "Hindu Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 28, left: 72, meta: "28 / 100 Sold · 72 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/the-rajghat/4f63954b-480.webp", desc: "Architectural heritage edition combining gilded aesthetics with one-tap Google Maps directions for every ceremony." },
-      { id: "wheels", slug: "wedding-on-wheels", title: "Wedding on Wheels", singleEvent: true, convertNote: "Single-invite ready for Kids Birthday, Holi Caravan Party, Haldi, or Baby Shower celebrations.", mainCats: ["wedding", "birthday", "festivals", "events"], subCats: ["haldi-mehendi", "save-the-date", "kids", "holi", "baby-shower"], categoryLabel: "Save the date", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 12, left: 88, meta: "12 / 100 Sold · 88 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/wedding-on-wheels/acfbac16-480.webp", desc: "Playful royal caravan limited edition — exclusively capped at 100 couples." }
+      { id: "dreamcastle", slug: "the-dream-castle", title: "The Dream Castle", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: [], categoryLabel: "Premium Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 39, left: 61, meta: "39 / 100 Sold · 61 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/the-dream-castle/5b9e8d0c-480.webp", desc: "Limited-edition illustrated wedding website capped strictly at 100 couples with gilded animations and custom cover." },
+      { id: "moonland", slug: "the-moon-land", title: "The Moon Land", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: [], categoryLabel: "Premium Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 17, left: 83, meta: "17 / 100 Sold · 83 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/the-moon-land/39c64777-480.webp", desc: "Midnight sky luxury experience with glowing botanical detailing, ambient soundtrack, and WhatsApp RSVP tracking." },
+      { id: "rajghat", slug: "the-rajghat", title: "The Rajghat", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: [], categoryLabel: "Premium Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 28, left: 72, meta: "28 / 100 Sold · 72 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/the-rajghat/4f63954b-480.webp", desc: "Architectural heritage edition combining gilded aesthetics with one-tap Google Maps directions for every ceremony." },
+      { id: "wheels", slug: "wedding-on-wheels", title: "Wedding on Wheels", singleEvent: false, convertNote: "", mainCats: ["wedding"], subCats: [], categoryLabel: "Premium Wedding", format: "limited", formatLabel: "Premium Invite", price: 3199, origPrice: 7999, sold: 12, left: 88, meta: "12 / 100 Sold · 88 Left", badge: "Premium", img: "https://patrikastudio.com/invitation-thumbnails/wedding-on-wheels/acfbac16-480.webp", desc: "Playful royal caravan limited edition — exclusively capped at 100 couples." }
     ];
 
     const FAQS = [
@@ -1426,6 +1426,7 @@
       strip.innerHTML = CATEGORIES.map(c => {
         const active = state.category === c.key && state.nav !== "saved";
         const dimUnselected = isCategoryFiltered && !active;
+        const catTotal = c.key === "all" ? TEMPLATES.length : TEMPLATES.filter(t => t.mainCats.includes(c.key)).length;
         return `
           <button type="button" data-action="cat" data-val="${c.key}" aria-pressed="${active}" class="shrink-0 snap-start min-w-[74px] flex flex-col items-center gap-1 rounded-2xl px-1.5 py-1.5 transition-all duration-200 ${active ? 'bg-[#7A1F2B]/[0.08] border border-[#7A1F2B]/35 shadow-sm' : 'border border-transparent hover:bg-[#FAF8F3]'} ${dimUnselected ? 'opacity-65 hover:opacity-100' : 'opacity-100'}">
             <div class="relative w-[46px] h-[46px] rounded-full p-[2px] transition-transform duration-200 ${active ? 'bg-[#7A1F2B] ring-2 ring-[#7A1F2B] ring-offset-2 ring-offset-[#FDF8F8] scale-[1.03]' : 'bg-[#E4DCCD]'}">
@@ -1433,7 +1434,9 @@
               ${active ? `
                 <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-[16px] h-[16px] rounded-full bg-[#7A1F2B] text-white border-2 border-white flex items-center justify-center shadow-sm">
                   <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>` : ""}
+                </span>` : catTotal === 0 ? `
+                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-[1px] rounded-full bg-[#FEF3DD] text-[#7A1F2B] border border-[#DCC48E] text-[7.5px] font-bold uppercase tracking-wider leading-tight shadow-sm whitespace-nowrap">Soon</span>
+                ` : ""}
             </div>
             <span class="font-lora text-[10.5px] whitespace-nowrap transition-all ${active ? 'font-semibold bg-[#7A1F2B] text-[#FFF8EE] px-2 py-0.5 rounded-full shadow-sm' : 'text-[#6A6D65] px-1 py-0.5'}">${c.label}</span>
           </button>
@@ -1449,7 +1452,7 @@
           birthday: "Birthday By Age & Style",
           anniversary: "Anniversary Milestones",
           festivals: "Festivals & Celebrations",
-          events: "Single-Invite Convertible Events"
+          events: "Single-Invite Events"
         };
         document.getElementById("subFilterHeading").textContent = headingLabels[activeCatObj.key] || `${activeCatObj.label} Sub-filter`;
         document.getElementById("subFilterCount").textContent = `${subList.length - 1} filters`;
@@ -1459,12 +1462,16 @@
           const cnt = TEMPLATES.filter(t =>
             t.mainCats.includes(state.category) &&
             (!state.singleOnly || t.singleEvent) &&
+            (state.format === "all" || t.format === state.format) &&
             (sf.key === "all" || t.subCats.includes(sf.key))
           ).length;
+          const countPill = cnt > 0
+            ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none tabular-nums ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>`
+            : `<span class="text-[8.5px] font-semibold px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#FEF3DD] text-[#7A1F2B]'}">Soon</span>`;
           return `
-            <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
+            <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : cnt === 0 ? 'bg-white/80 text-[#6A6D65] border-[#E4DCCD] hover:border-[#C6A15B]' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
               <span>${sf.label}</span>
-              <span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>
+              ${countPill}
             </button>
           `;
         }).join("");
@@ -1514,27 +1521,87 @@
 
       document.getElementById("resultsLabel").textContent = state.nav === "saved"
         ? `Saved favourites (${allMatching.length})`
-        : `${prefix}Showing ${allMatching.length} template${allMatching.length === 1 ? '' : 's'}`;
+        : allMatching.length === 0
+          ? `${prefix}Coming Soon (0 templates)`
+          : `${prefix}Showing ${allMatching.length} template${allMatching.length === 1 ? '' : 's'}`;
 
       const collectionEl = document.getElementById("collection");
       collectionEl.classList.remove("catalogue-animate");
       void collectionEl.offsetWidth;
       collectionEl.classList.add("catalogue-animate");
 
-      if (allMatching.length === 0) {
-        const activeTargetLabel = (state.subCategory !== "all" && activeSubObj)
-          ? activeSubObj.fullLabel
-          : activeCatObj.fullLabel;
-        const emptyHeading = state.nav === "saved"
-          ? "You haven't saved any templates yet."
-          : `No ${activeTargetLabel.toLowerCase()} templates match this combination — tap Reset or change format.`;
+      const catNounMap = {
+        wedding: "Wedding",
+        birthday: "Birthday",
+        anniversary: "Anniversary",
+        festivals: "Festival",
+        events: "Event"
+      };
+      const activeSubjectLabel = (state.subCategory !== "all" && activeSubObj)
+        ? activeSubObj.fullLabel
+        : (catNounMap[activeCatObj.key] || activeCatObj.fullLabel);
 
-        collectionEl.innerHTML = `
-          <div class="rounded-3xl border border-[#DFD7C6] bg-white px-5 py-10 text-center shadow-sm">
-            <p class="font-lora text-base text-[#232920]">${emptyHeading}</p>
-            <button type="button" id="emptyResetBtn" class="mt-4 inline-flex items-center justify-center rounded-lg bg-[#232920] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#465039] transition">View all templates</button>
-          </div>
-        `;
+      if (allMatching.length === 0) {
+        if (state.nav === "saved") {
+          collectionEl.innerHTML = `
+            <div class="rounded-3xl border border-[#DFD7C6] bg-white px-5 py-10 text-center shadow-sm">
+              <p class="font-lora text-base text-[#232920]">You haven't saved any templates yet.</p>
+              <button type="button" id="emptyResetBtn" class="mt-4 inline-flex items-center justify-center rounded-lg bg-[#232920] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#465039] transition">View all templates</button>
+            </div>
+          `;
+        } else {
+          const fmtNoun = state.format === "websites"
+            ? "Website Invites"
+            : state.format === "pdf"
+              ? "PDF Cards"
+              : state.format === "limited"
+                ? "Premium Invites"
+                : "Templates";
+          const subject = state.category !== "all"
+            ? `${activeSubjectLabel} ${fmtNoun}`
+            : state.singleOnly
+              ? `Single-Invite ${fmtNoun}`
+              : fmtNoun;
+
+          const altFormats = state.format === "all" ? [] : [
+            { format: "websites", label: "Website Invite" },
+            { format: "pdf", label: "PDF Card" },
+            { format: "limited", label: "Premium Invite" }
+          ].filter(f => f.format !== state.format).map(f => ({
+            ...f,
+            count: TEMPLATES.filter(t =>
+              t.format === f.format &&
+              (!state.singleOnly || t.singleEvent) &&
+              (state.category === "all" || t.mainCats.includes(state.category)) &&
+              (state.category === "all" || state.subCategory === "all" || t.subCats.includes(state.subCategory))
+            ).length
+          })).filter(f => f.count > 0);
+
+          const altBtnsHtml = altFormats.map(f => `
+            <button type="button" data-action="fmt" data-val="${f.format}" class="inline-flex items-center justify-center rounded-xl border border-[#C6A15B]/75 bg-[#FFFCF3] px-3.5 py-2.5 text-xs font-semibold text-[#113D30] hover:bg-[#FEF3DD] transition">View ${f.count} ${f.label}${f.count > 1 ? 's' : ''}</button>
+          `).join("");
+
+          collectionEl.innerHTML = `
+            <div class="rounded-3xl border border-[#DFD7C6] bg-white px-5 py-8 text-center shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3DD] border border-[#DCC48E] text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1F2B]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#7A1F2B]"></span>
+                Coming Soon
+              </span>
+              <h3 class="font-lora text-[18px] font-bold text-[#232920] mt-3 leading-snug">${subject} — Coming Soon</h3>
+              <p class="text-[12px] text-[#6A6D65] mt-1.5 max-w-[300px] mx-auto leading-relaxed">
+                ${altFormats.length
+                  ? `There are no ${subject.toLowerCase()} yet. More are coming soon — or view the available format below.`
+                  : `No ready-made ${subject.toLowerCase()} yet. More designs are coming soon, or request a bespoke custom invite.`}
+              </p>
+              <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                ${altBtnsHtml}
+                <button type="button" id="emptyCustomBtn" class="inline-flex items-center justify-center rounded-xl bg-[#113D30] px-4 py-2.5 text-xs font-semibold text-[#FFF8EE] hover:opacity-95 transition">Request Custom Invite</button>
+                <button type="button" id="emptyResetBtn" class="inline-flex items-center justify-center rounded-xl border border-[#DFD7C6] bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#232920] hover:bg-[#EEF0E7] transition">View all templates</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("emptyCustomBtn").onclick = openCustomModal;
+        }
         document.getElementById("emptyResetBtn").onclick = resetAllFilters;
       } else if (state.nav === "saved") {
         collectionEl.innerHTML = `
@@ -1553,7 +1620,17 @@
         `;
       } else {
         const showPaginated = state.format === "all" && state.category === "all" && state.subCategory === "all" && !state.singleOnly;
-        collectionEl.innerHTML = GROUPS.map(g => {
+        const hasWebsiteMatch = allMatching.some(t => t.format === "websites");
+        const webComingSoonBanner = (state.category !== "all" && state.format === "all" && !state.singleOnly && !hasWebsiteMatch) ? `
+          <div class="rounded-2xl border border-[#DCC48E]/80 bg-[#FFFCF3] px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm">
+            <div class="min-w-0">
+              <span class="inline-block text-[9px] font-bold uppercase tracking-[0.14em] text-[#7A1F2B]">Website Invites · Coming Soon</span>
+              <p class="text-[11.5px] font-medium text-[#232920] leading-snug mt-0.5">No ${activeSubjectLabel} website invite yet — available cards shown below.</p>
+            </div>
+            <button type="button" data-action="open-custom" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#113D30] text-[#FFF8EE] text-[10px] font-semibold hover:opacity-95 transition">Custom</button>
+          </div>` : "";
+
+        collectionEl.innerHTML = webComingSoonBanner + GROUPS.map(g => {
           const items = allMatching.filter(t => t.format === g.format);
           if (items.length === 0) return "";
           const limit = showPaginated ? (state.limits[g.format] || PAGE_SIZE) : items.length;
@@ -1717,6 +1794,10 @@
           state.nav = val;
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (act === "open-custom") {
+          openCustomModal();
           return;
         }
       }
