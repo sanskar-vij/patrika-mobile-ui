@@ -233,6 +233,13 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes sectionFade {
+      from { opacity: 0.45; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .catalogue-animate {
+      animation: sectionFade 0.24s ease-out;
+    }
     .preview-spinner {
       width: 24px;
       height: 24px;
@@ -243,7 +250,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .masonry-col, .brand-glow, .offering-ring-spin { animation: none !important; }
+      .masonry-col, .brand-glow, .offering-ring-spin, .catalogue-animate { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
@@ -277,10 +284,10 @@
     </header>
 
     <!-- Main Scrollable Feed -->
-    <main id="main" class="flex-1">
+    <main id="main" class="flex-1 bg-[#F3EFE6]">
 
       <!-- Signature Animated Masonry Hero (faithful to index.html) -->
-      <section aria-labelledby="hero-title" class="relative overflow-hidden min-h-[300px] flex items-center justify-center px-5 py-7 border-b border-[#DCC48E]/40">
+      <section aria-labelledby="hero-title" class="relative overflow-hidden min-h-[300px] flex items-center justify-center px-5 py-7 border-b-2 border-[#C6A15B]/55">
         <div id="heroMasonry" class="masonry-bg" aria-hidden="true"></div>
         <div class="relative z-10 w-full max-w-[360px] homepage-hero-panel px-5 py-6 text-center">
           <h1 id="hero-title" class="font-lora text-[24px] leading-[1.18] tracking-[-0.025em] text-[#232920] font-normal">
@@ -304,29 +311,34 @@
       </section>
 
       <!-- 7-Benefit Emerald Offering Strip (adapted from index.html .offering-strip) -->
-      <section aria-label="Why choose Patrika Studio" class="offering-strip text-[#FFF8EE] border-b border-[#DCC48E]/35 py-3">
+      <section aria-label="Why choose Patrika Studio" class="offering-strip text-[#FFF8EE] border-b-2 border-[#DCC48E]/45 py-3 shadow-sm">
         <ul id="offeringRail" class="flex items-center overflow-x-auto no-scrollbar snap-x snap-mandatory divide-x divide-[#DCC48E]/20 px-2"></ul>
       </section>
 
-      <!-- Story-style Circular Category Bubbles -->
-      <section id="categoryStrip" aria-label="Wedding categories" class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar bg-white border-b border-[#E4DCCD]/75"></section>
+      <!-- Categories & Filter Control Card (clearly separated from hero & catalogue) -->
+      <section aria-label="Filter wedding templates" class="mx-3 mt-3.5 rounded-3xl bg-white border border-[#DFD7C6] shadow-[0_2px_14px_rgba(35,41,32,0.05)] overflow-hidden">
+        <div class="px-3.5 pt-3 pb-2 border-b border-[#EFEBE2] flex items-center justify-between gap-2">
+          <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#232920]">Wedding Categories</span>
+          <span id="activeCategoryPill" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EEF0E7] text-[#232920] transition">All Traditions</span>
+        </div>
 
-      <!-- Segmented Format Switcher -->
-      <section class="px-4 pt-3 pb-1 bg-[#FCFBF8]">
-        <div id="formatTabs" class="grid grid-cols-4 bg-white border border-[#E4DCCD] p-1 rounded-xl gap-1"></div>
+        <div id="categoryStrip" class="flex gap-2 px-3 py-2.5 overflow-x-auto no-scrollbar"></div>
+
+        <div class="px-3.5 py-2.5 bg-[#FAF8F3] border-t border-[#EFEBE2]">
+          <div id="formatTabs" class="grid grid-cols-4 bg-white border border-[#E4DCCD] p-1 rounded-xl gap-1"></div>
+        </div>
+
+        <div class="px-3.5 py-2 bg-[#F6F2E9] border-t border-[#EAE3D5] flex items-center justify-between gap-2 text-[11px]">
+          <span id="resultsLabel" class="font-semibold text-[#232920]">Showing 22 templates</span>
+          <button id="resetFiltersBtn" type="button" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#7A1F2B] text-[#FFF8EE] shadow-sm hidden">Reset</button>
+        </div>
       </section>
 
-      <!-- Results Summary & Reset -->
-      <div class="px-4 py-1.5 flex items-center justify-between text-[11px] text-[#6A6D65]">
-        <span id="resultsLabel" class="font-medium">Showing 22 templates</span>
-        <button id="resetFiltersBtn" type="button" class="text-[#7A1F2B] font-semibold hidden">Reset filters</button>
-      </div>
-
       <!-- Curated Catalogue Sections (#collection + #limited) -->
-      <section id="collection" class="px-3.5 pt-1 pb-6 space-y-7"></section>
+      <section id="collection" class="px-3 pt-3.5 pb-4 space-y-4"></section>
 
       <!-- Frequently Asked Questions (adapted from index.html #faq) -->
-      <section id="faq" aria-labelledby="faq-heading" class="border-t border-[#DDC48C]/45 bg-[#FCFBF8] px-4 py-8">
+      <section id="faq" aria-labelledby="faq-heading" class="mx-3 mb-4 rounded-3xl border border-[#DFD7C6] bg-white px-4 py-6 shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
         <div class="mb-5">
           <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#113D30] mb-1.5">Frequently Asked Questions</span>
           <h2 id="faq-heading" class="font-cormorant text-[38px] font-bold leading-[0.95] text-[#113D30] tracking-[-0.02em]">FAQ</h2>
@@ -360,7 +372,7 @@
       </section>
 
       <!-- Full Brand Footer (adapted from index.html footer) -->
-      <footer role="contentinfo" class="bg-[#113D30] text-white/80 border-t border-white/10 px-4 pt-7 pb-24">
+      <footer role="contentinfo" class="bg-[#113D30] text-white/80 border-t-2 border-[#DCC48E]/45 px-4 pt-7 pb-24">
         <div class="text-center border-b border-white/10 pb-5">
           <img referrerpolicy="no-referrer" src="https://patrikastudio.com/images/storefront/footer-logo-16b001d989.webp" alt="Patrika Studio" class="h-11 mx-auto mb-3 object-contain brand-glow" onerror="this.style.display='none';" />
           <p class="text-[11.5px] text-white/65 leading-relaxed max-w-[300px] mx-auto">
@@ -687,13 +699,13 @@
     ];
 
     const CATEGORIES = [
-      { key: "all", label: "All", img: CAROUSEL[0] },
-      { key: "hindu", label: "Hindu", img: CAROUSEL[10] },
-      { key: "christian", label: "Christian", img: CAROUSEL[3] },
-      { key: "sikh", label: "Sikh", img: CAROUSEL[4] },
-      { key: "muslim", label: "Muslim", img: CAROUSEL[12] },
-      { key: "south-indian", label: "South-Indian", img: CAROUSEL[2] },
-      { key: "save-the-date", label: "Save Date", img: CAROUSEL[6] }
+      { key: "all", label: "All", fullLabel: "All Traditions", img: CAROUSEL[0] },
+      { key: "hindu", label: "Hindu", fullLabel: "Hindu Weddings", img: CAROUSEL[10] },
+      { key: "christian", label: "Christian", fullLabel: "Christian Weddings", img: CAROUSEL[3] },
+      { key: "sikh", label: "Sikh", fullLabel: "Sikh Weddings", img: CAROUSEL[4] },
+      { key: "muslim", label: "Muslim", fullLabel: "Muslim Weddings", img: CAROUSEL[12] },
+      { key: "south-indian", label: "South-Indian", fullLabel: "South-Indian Weddings", img: CAROUSEL[2] },
+      { key: "save-the-date", label: "Save Date", fullLabel: "Save the Date", img: CAROUSEL[6] }
     ];
 
     // Complete 22-template catalogue synced directly from index.html
@@ -1144,18 +1156,54 @@
     }
 
     function render() {
-      // Category story bubbles
-      document.getElementById("categoryStrip").innerHTML = CATEGORIES.map(c => {
+      const strip = document.getElementById("categoryStrip");
+      const prevStripScroll = strip.scrollLeft;
+      const isCategoryFiltered = state.category !== "all" && state.nav !== "saved";
+      const activeCatObj = CATEGORIES.find(c => c.key === state.category) || CATEGORIES[0];
+
+      // Category header status pill
+      const catPill = document.getElementById("activeCategoryPill");
+      if (state.nav === "saved") {
+        catPill.textContent = "Saved Favourites";
+        catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#7A1F2B]/10 text-[#7A1F2B]";
+      } else if (isCategoryFiltered) {
+        catPill.textContent = activeCatObj.fullLabel;
+        catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#7A1F2B] text-[#FFF8EE] shadow-sm";
+      } else {
+        catPill.textContent = "All Traditions";
+        catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EEF0E7] text-[#232920]";
+      }
+
+      // Category story bubbles (preserving horizontal scroll + clear active tile, pill & check badge)
+      strip.innerHTML = CATEGORIES.map(c => {
         const active = state.category === c.key && state.nav !== "saved";
+        const dimUnselected = isCategoryFiltered && !active;
         return `
-          <button type="button" data-action="cat" data-val="${c.key}" aria-pressed="${active}" class="flex flex-col items-center gap-1.5 shrink-0">
-            <div class="w-[52px] h-[52px] rounded-full p-[2px] ${active ? 'bg-gradient-to-tr from-[#7A1F2B] to-[#C6A15B]' : 'bg-[#E4DCCD]'}">
+          <button type="button" data-action="cat" data-val="${c.key}" aria-pressed="${active}" class="flex flex-col items-center gap-1.5 shrink-0 rounded-2xl px-2 py-1.5 transition-all duration-200 ${active ? 'bg-[#7A1F2B]/[0.08] border border-[#7A1F2B]/35 shadow-sm' : 'border border-transparent'} ${dimUnselected ? 'opacity-65 hover:opacity-100' : 'opacity-100'}">
+            <div class="relative w-[52px] h-[52px] rounded-full p-[2px] transition-transform duration-200 ${active ? 'bg-[#7A1F2B] ring-2 ring-[#7A1F2B] ring-offset-2 ring-offset-[#FDF8F8] scale-[1.03]' : 'bg-[#E4DCCD]'}">
               <img referrerpolicy="no-referrer" src="${c.img}" alt="${c.label}" class="w-full h-full object-cover rounded-full border-2 border-white" onerror="handleImgFallback(this)" />
+              ${active ? `
+                <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-[#7A1F2B] text-white border-2 border-white flex items-center justify-center shadow-sm">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>` : ""}
             </div>
-            <span class="font-lora text-[10.5px] whitespace-nowrap ${active ? 'font-bold text-[#7A1F2B]' : 'text-[#6A6D65]'}">${c.label}</span>
+            <span class="font-lora text-[10.5px] whitespace-nowrap transition-all ${active ? 'font-semibold bg-[#7A1F2B] text-[#FFF8EE] px-2.5 py-0.5 rounded-full shadow-sm' : 'text-[#6A6D65] px-1 py-0.5'}">${c.label}</span>
           </button>
         `;
       }).join("");
+      strip.scrollLeft = prevStripScroll;
+      const activeCatBtn = strip.querySelector('[aria-pressed="true"]');
+      if (activeCatBtn) {
+        const btnLeft = activeCatBtn.offsetLeft;
+        const btnRight = btnLeft + activeCatBtn.offsetWidth;
+        const viewLeft = strip.scrollLeft;
+        const viewRight = viewLeft + strip.clientWidth;
+        if (btnLeft < viewLeft + 12) {
+          strip.scrollTo({ left: Math.max(0, btnLeft - 16), behavior: "smooth" });
+        } else if (btnRight > viewRight - 12) {
+          strip.scrollTo({ left: btnRight - strip.clientWidth + 16, behavior: "smooth" });
+        }
+      }
 
       document.getElementById("formatTabs").innerHTML = [
         ["all", "All"],
@@ -1170,11 +1218,20 @@
       const hasFilters = state.format !== "all" || state.category !== "all" || state.nav === "saved";
       document.getElementById("resetFiltersBtn").classList.toggle("hidden", !hasFilters);
 
+      const fmtNames = { all: "", websites: "Websites", pdf: "PDF Cards", limited: "Premium" };
+      const labelParts = [];
+      if (state.category !== "all") labelParts.push(activeCatObj.fullLabel);
+      if (state.format !== "all") labelParts.push(fmtNames[state.format]);
+      const prefix = labelParts.length ? `${labelParts.join(" · ")} · ` : "";
+
       document.getElementById("resultsLabel").textContent = state.nav === "saved"
         ? `Saved favourites (${allMatching.length})`
-        : `Showing ${allMatching.length} template${allMatching.length === 1 ? '' : 's'}`;
+        : `${prefix}Showing ${allMatching.length} template${allMatching.length === 1 ? '' : 's'}`;
 
       const collectionEl = document.getElementById("collection");
+      collectionEl.classList.remove("catalogue-animate");
+      void collectionEl.offsetWidth;
+      collectionEl.classList.add("catalogue-animate");
 
       if (allMatching.length === 0) {
         const catObj = CATEGORIES.find(c => c.key === state.category);
@@ -1183,7 +1240,7 @@
           : `More ${catObj ? catObj.label.toLowerCase() : ''} templates are coming soon.`;
 
         collectionEl.innerHTML = `
-          <div class="rounded-2xl border border-[#DCDED3] bg-white px-5 py-10 text-center shadow-sm">
+          <div class="rounded-3xl border border-[#DFD7C6] bg-white px-5 py-10 text-center shadow-sm">
             <p class="font-lora text-base text-[#232920]">${emptyHeading}</p>
             <button type="button" id="emptyResetBtn" class="mt-4 inline-flex items-center justify-center rounded-lg bg-[#232920] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#465039] transition">View all templates</button>
           </div>
@@ -1191,10 +1248,15 @@
         document.getElementById("emptyResetBtn").onclick = resetAllFilters;
       } else if (state.nav === "saved") {
         collectionEl.innerHTML = `
-          <div>
-            <div class="mb-3 flex items-center justify-between">
-              <h3 class="font-lora text-sm font-semibold uppercase tracking-wide text-[#232920]">Your Saved Favourites</h3>
-              <span class="text-[10.5px] text-[#6A6D65]">${allMatching.length} saved</span>
+          <div class="rounded-3xl border border-[#DFD7C6] bg-white p-3.5 shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
+            <div class="mb-3 pb-2.5 border-b border-[#EFEBE2] flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-[#7A1F2B]/10 text-[#7A1F2B] flex items-center justify-center shrink-0">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </span>
+                <h3 class="font-lora text-[15px] font-bold text-[#232920]">Your Saved Favourites</h3>
+              </div>
+              <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#7A1F2B]/10 text-[#7A1F2B]">${allMatching.length} saved</span>
             </div>
             <div class="grid grid-cols-2 gap-2.5">${allMatching.map(t => renderCard(t, t.format === "limited")).join("")}</div>
           </div>
@@ -1210,15 +1272,20 @@
 
           if (g.isBurgundy) {
             return `
-              <section id="${g.id}" aria-labelledby="premium-invites-heading" class="scroll-mt-[72px] rounded-3xl border border-[#DCC48E]/55 bg-[#7A1F2B] p-3.5 shadow-sm">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <div class="flex items-center gap-1.5">
-                    ${g.icon}
-                    <h3 id="premium-invites-heading" class="text-[14px] font-semibold uppercase tracking-wide text-[#FDF5E0]">${g.title}</h3>
+              <section id="${g.id}" aria-labelledby="premium-invites-heading" class="scroll-mt-[72px] rounded-3xl border-2 border-[#DCC48E]/75 bg-[#7A1F2B] p-4 shadow-md">
+                <div class="pb-2.5 mb-3 border-b border-[#DCC48E]/25">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-xl bg-white/10 border border-[#DCC48E]/35 flex items-center justify-center shrink-0">${g.icon}</span>
+                      <div>
+                        <h3 id="premium-invites-heading" class="font-lora text-[15.5px] font-bold text-[#FDF5E0] leading-tight">${g.title}</h3>
+                        <p class="text-[10px] text-[#DCC48E] font-medium">${g.tag}</p>
+                      </div>
+                    </div>
+                    <span class="text-[9.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#DCC48E] text-[#232920] shrink-0">${items.length}</span>
                   </div>
-                  <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-[#DCC48E]">100 Max</span>
+                  <p class="text-[11px] text-[#FDF5E0]/80 mt-1.5 leading-snug">${g.desc}</p>
                 </div>
-                <p class="text-[11.5px] text-[#FDF5E0]/80 mb-3 leading-snug">${g.desc}</p>
                 <div class="grid grid-cols-2 gap-2.5">
                   ${visible.map(t => renderCard(t, true)).join("")}
                 </div>
@@ -1226,16 +1293,27 @@
             `;
           }
 
+          const isPdf = g.format === "pdf";
+          const sectionBg = isPdf ? "bg-[#FFFDF9] border-[#DCC48E]/75" : "bg-white border-[#DFD7C6]";
+          const iconWrapCls = isPdf ? "bg-[#FEF3DD] text-[#7A1F2B]" : "bg-[#EEF0E7] text-[#465039]";
+          const headerBorderCls = isPdf ? "border-[#DCC48E]/35" : "border-[#EFEBE2]";
+          const badgeCls = isPdf ? "bg-[#FEF3DD] text-[#7A1F2B]" : "bg-[#EEF0E7] text-[#113D30]";
+
           return `
-            <div id="${g.id}" class="scroll-mt-[72px]">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  ${g.icon}
-                  <h3 class="text-[13.5px] font-semibold uppercase tracking-wide text-[#232920] truncate">${g.title}</h3>
+            <section id="${g.id}" class="scroll-mt-[72px] rounded-3xl border ${sectionBg} p-3.5 shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
+              <div class="pb-2.5 mb-3 border-b ${headerBorderCls}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-8 h-8 rounded-xl ${iconWrapCls} flex items-center justify-center shrink-0">${g.icon}</span>
+                    <div class="min-w-0">
+                      <h3 class="font-lora text-[15px] font-bold text-[#232920] leading-tight truncate">${g.title}</h3>
+                      <p class="text-[10px] text-[#6B7745] font-medium truncate">${g.tag}</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeCls} shrink-0">${items.length}</span>
                 </div>
-                <span class="text-[9.5px] font-medium text-[#6A6D65] shrink-0">${items.length} design${items.length === 1 ? '' : 's'}</span>
+                <p class="text-[11px] text-[#6A6D65] mt-1.5 leading-snug">${g.desc}</p>
               </div>
-              <p class="text-[11.5px] text-[#6A6D65] mb-3 leading-snug">${g.desc}</p>
               <div class="grid grid-cols-2 gap-2.5">
                 ${visible.map(t => renderCard(t, false)).join("")}
               </div>
@@ -1247,7 +1325,7 @@
                     <span aria-hidden="true">↓</span>
                   </button>
                 </div>` : ""}
-            </div>
+            </section>
           `;
         }).join("");
       }
