@@ -249,6 +249,47 @@
       animation: spin 0.75s linear infinite;
     }
 
+    /* Single-row horizontal swipeable filter rails */
+    .swipe-rail-wrap {
+      position: relative;
+    }
+    .swipe-rail-wrap::before,
+    .swipe-rail-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 26px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .swipe-rail-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, var(--rail-fade-bg, #FFFFFF) 18%, rgba(255, 255, 255, 0));
+    }
+    .swipe-rail-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, var(--rail-fade-bg, #FFFFFF) 18%, rgba(255, 255, 255, 0));
+    }
+    .swipe-rail-wrap.fade-left::before { opacity: 1; }
+    .swipe-rail-wrap.fade-right::after { opacity: 1; }
+    .swipe-rail {
+      position: relative;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+      user-select: none;
+    }
+    .swipe-rail img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    .swipe-rail.is-dragging {
+      cursor: grabbing !important;
+      scroll-snap-type: none !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .masonry-col, .brand-glow, .offering-ring-spin, .catalogue-animate { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -315,23 +356,33 @@
         <ul id="offeringRail" class="flex items-center overflow-x-auto no-scrollbar snap-x snap-mandatory divide-x divide-[#DCC48E]/20 px-2"></ul>
       </section>
 
-      <!-- Categories & Filter Control Card (2-level: Main Occasion + Sub-filter + Single-Invite toggle) -->
+      <!-- Categories & Filter Control Card (2-level horizontal swipe strips + Single-Invite toggle) -->
       <section aria-label="Filter invitation templates" class="mx-3 mt-3.5 rounded-3xl bg-white border border-[#DFD7C6] shadow-[0_2px_14px_rgba(35,41,32,0.05)] overflow-hidden">
         <div class="px-3.5 pt-3 pb-2 border-b border-[#EFEBE2] flex items-center justify-between gap-2">
-          <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#232920]">Occasions &amp; Categories</span>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#232920] truncate">Occasions</span>
+            <span id="catSwipeHint" class="hidden text-[9.5px] font-medium text-[#6A6D65] whitespace-nowrap shrink-0">· Swipe &harr;</span>
+          </div>
           <span id="activeCategoryPill" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EEF0E7] text-[#232920] transition truncate max-w-[60%]">All Occasions</span>
         </div>
 
-        <!-- Primary 6 Category Bubbles (All · Wedding · Birthday · Anniversary · Festivals · Events) -->
-        <div id="categoryStrip" class="grid grid-cols-3 gap-1.5 px-3 py-2.5"></div>
+        <!-- Primary 6 Category Bubbles (single-row swipe strip: All · Wedding · Birthday · Anniversary · Festivals · Events) -->
+        <div class="swipe-rail-wrap" style="--rail-fade-bg: #FFFFFF;">
+          <div id="categoryStrip" data-swipe-hint="catSwipeHint" class="swipe-rail flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-proximity px-3 py-2.5 cursor-grab"></div>
+        </div>
 
-        <!-- Contextual Sub-filter Strip (wraps cleanly so every festival/age group/event is visible) -->
-        <div id="subFilterWrap" class="hidden border-t border-[#EFEBE2] bg-[#FCF9F2] px-3 py-2.5">
-          <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
-            <span id="subFilterHeading" class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#7A1F2B]">Sub-filter</span>
-            <span id="subFilterCount" class="text-[9.5px] font-medium text-[#6A6D65]"></span>
+        <!-- Contextual Sub-filter Swipe Strip (single horizontal row so all festival/age/event filters stay compact) -->
+        <div id="subFilterWrap" class="hidden border-t border-[#EFEBE2] bg-[#FCF9F2] pt-2 pb-2.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5 px-3.5">
+            <span id="subFilterHeading" class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#7A1F2B] truncate">Sub-filter</span>
+            <div class="flex items-center gap-1 shrink-0 text-[9.5px]">
+              <span id="subFilterCount" class="font-medium text-[#6A6D65]"></span>
+              <span id="subSwipeHint" class="hidden font-semibold text-[#7A1F2B]/85">· Swipe &harr;</span>
+            </div>
           </div>
-          <div id="subFilterStrip" class="flex flex-wrap gap-1.5"></div>
+          <div class="swipe-rail-wrap" style="--rail-fade-bg: #FCF9F2;">
+            <div id="subFilterStrip" data-swipe-hint="subSwipeHint" class="swipe-rail flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x snap-proximity px-3 py-0.5 cursor-grab"></div>
+          </div>
         </div>
 
         <div class="px-3.5 py-2.5 bg-[#FAF8F3] border-t border-[#EFEBE2] space-y-2">
@@ -1265,10 +1316,91 @@
       return true;
     }
 
-    function render() {
+    function syncRailFades(rail) {
+      if (!rail) return;
+      const wrap = rail.closest(".swipe-rail-wrap");
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      if (wrap) {
+        wrap.classList.toggle("fade-left", rail.scrollLeft > 4);
+        wrap.classList.toggle("fade-right", maxScroll - rail.scrollLeft > 4);
+      }
+      const hintId = rail.getAttribute("data-swipe-hint");
+      if (hintId) {
+        const hintEl = document.getElementById(hintId);
+        if (hintEl) hintEl.classList.toggle("hidden", maxScroll <= 4);
+      }
+    }
+
+    function scrollActiveIntoRail(rail, selector) {
+      if (!rail) return;
+      const activeEl = rail.querySelector(selector);
+      if (!activeEl) {
+        syncRailFades(rail);
+        return;
+      }
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const railRect = rail.getBoundingClientRect();
+      const elRect = activeEl.getBoundingClientRect();
+      const elCenterOffset = (elRect.left - railRect.left) + elRect.width / 2;
+      const targetLeft = Math.max(0, Math.min(maxScroll, rail.scrollLeft + elCenterOffset - rail.clientWidth / 2));
+      rail.scrollTo({ left: targetLeft, behavior: "smooth" });
+      syncRailFades(rail);
+    }
+
+    function enableSwipeRail(rail) {
+      if (!rail || rail.dataset.swipeReady) return;
+      rail.dataset.swipeReady = "true";
+      rail.addEventListener("scroll", () => syncRailFades(rail), { passive: true });
+
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      rail.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startScroll = rail.scrollLeft;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 5) {
+          moved = true;
+          rail.classList.add("is-dragging");
+        }
+        if (moved) rail.scrollLeft = startScroll - dx;
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        rail.classList.remove("is-dragging");
+        if (moved) {
+          rail.dataset.suppressClickUntil = String(Date.now() + 90);
+        }
+        moved = false;
+      };
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      rail.addEventListener("click", (e) => {
+        if (Date.now() < Number(rail.dataset.suppressClickUntil || 0)) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+
+    function render(opts = {}) {
       const strip = document.getElementById("categoryStrip");
       const subWrap = document.getElementById("subFilterWrap");
       const subStrip = document.getElementById("subFilterStrip");
+      const prevCatScroll = opts.resetCatScroll ? 0 : strip.scrollLeft;
+      const prevSubScroll = opts.resetSubScroll ? 0 : subStrip.scrollLeft;
 
       const isCategoryFiltered = state.category !== "all" && state.nav !== "saved";
       const activeCatObj = CATEGORIES.find(c => c.key === state.category) || CATEGORIES[0];
@@ -1290,14 +1422,14 @@
         catPill.className = `text-[10px] font-semibold px-2.5 py-0.5 rounded-full truncate max-w-[60%] ${state.singleOnly ? 'bg-[#113D30] text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#232920]'}`;
       }
 
-      // Main 6 Category Bubbles (All · Wedding · Birthday · Anniversary · Festivals · Events)
+      // Main 6 Category Bubbles (single horizontal swipe strip)
       strip.innerHTML = CATEGORIES.map(c => {
         const active = state.category === c.key && state.nav !== "saved";
         const dimUnselected = isCategoryFiltered && !active;
         return `
-          <button type="button" data-action="cat" data-val="${c.key}" aria-pressed="${active}" class="flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 transition-all duration-200 ${active ? 'bg-[#7A1F2B]/[0.08] border border-[#7A1F2B]/35 shadow-sm' : 'border border-transparent hover:bg-[#FAF8F3]'} ${dimUnselected ? 'opacity-65 hover:opacity-100' : 'opacity-100'}">
+          <button type="button" data-action="cat" data-val="${c.key}" aria-pressed="${active}" class="shrink-0 snap-start min-w-[74px] flex flex-col items-center gap-1 rounded-2xl px-1.5 py-1.5 transition-all duration-200 ${active ? 'bg-[#7A1F2B]/[0.08] border border-[#7A1F2B]/35 shadow-sm' : 'border border-transparent hover:bg-[#FAF8F3]'} ${dimUnselected ? 'opacity-65 hover:opacity-100' : 'opacity-100'}">
             <div class="relative w-[46px] h-[46px] rounded-full p-[2px] transition-transform duration-200 ${active ? 'bg-[#7A1F2B] ring-2 ring-[#7A1F2B] ring-offset-2 ring-offset-[#FDF8F8] scale-[1.03]' : 'bg-[#E4DCCD]'}">
-              <img referrerpolicy="no-referrer" src="${c.img}" alt="${c.label}" class="w-full h-full object-cover rounded-full border-2 border-white" onerror="handleImgFallback(this)" />
+              <img referrerpolicy="no-referrer" src="${c.img}" alt="${c.label}" class="w-full h-full object-cover rounded-full border-2 border-white pointer-events-none" onerror="handleImgFallback(this)" />
               ${active ? `
                 <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-[16px] h-[16px] rounded-full bg-[#7A1F2B] text-white border-2 border-white flex items-center justify-center shadow-sm">
                   <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1307,8 +1439,9 @@
           </button>
         `;
       }).join("");
+      strip.scrollLeft = prevCatScroll;
 
-      // Sub-filter strip (flex-wrap so every festival / birthday age / milestone is visible at once)
+      // Sub-filter strip (single-row horizontal swipe rail)
       if (isCategoryFiltered && subList.length > 0) {
         subWrap.classList.remove("hidden");
         const headingLabels = {
@@ -1329,14 +1462,26 @@
             (sf.key === "all" || t.subCats.includes(sf.key))
           ).length;
           return `
-            <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
+            <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
               <span>${sf.label}</span>
               <span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>
             </button>
           `;
         }).join("");
+        subStrip.scrollLeft = prevSubScroll;
       } else {
         subWrap.classList.add("hidden");
+      }
+
+      syncRailFades(strip);
+      syncRailFades(subStrip);
+      if (opts.centerCat) {
+        requestAnimationFrame(() => scrollActiveIntoRail(strip, '[aria-pressed="true"]'));
+      }
+      if (opts.centerSub && isCategoryFiltered) {
+        requestAnimationFrame(() => scrollActiveIntoRail(subStrip, '[aria-pressed="true"]'));
+      } else if (isCategoryFiltered) {
+        requestAnimationFrame(() => syncRailFades(subStrip));
       }
 
       document.getElementById("formatTabs").innerHTML = [
@@ -1506,7 +1651,7 @@
       state.singleOnly = false;
       state.nav = "explore";
       state.limits = { websites: PAGE_SIZE, pdf: PAGE_SIZE, limited: PAGE_SIZE };
-      render();
+      render({ resetCatScroll: true, resetSubScroll: true });
     }
 
     // Delegated interactions
@@ -1515,16 +1660,18 @@
       if (actEl) {
         const act = actEl.getAttribute("data-action");
         if (act === "cat") {
-          state.category = actEl.getAttribute("data-val");
+          const nextCat = actEl.getAttribute("data-val");
+          const catChanged = state.category !== nextCat;
+          state.category = nextCat;
           state.subCategory = "all";
           state.nav = "explore";
-          render();
+          render({ centerCat: true, resetSubScroll: catChanged });
           return;
         }
         if (act === "subcat") {
           state.subCategory = actEl.getAttribute("data-val");
           state.nav = "explore";
-          render();
+          render({ centerSub: true });
           return;
         }
         if (act === "fmt") {
@@ -1579,26 +1726,15 @@
         return;
       }
 
-      const jumpBtn = e.target.closest("[data-drawer-jump]");
-      if (jumpBtn) {
-        const fmt = jumpBtn.getAttribute("data-drawer-jump");
+      const jumpFmtEl = e.target.closest("[data-drawer-jump], [data-footer-fmt]");
+      if (jumpFmtEl) {
+        const isDrawerJump = jumpFmtEl.hasAttribute("data-drawer-jump");
         state.nav = "explore";
         state.category = "all";
         state.subCategory = "all";
-        state.format = fmt;
-        setDrawer(false);
-        render();
-        document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-
-      const footerFmt = e.target.closest("[data-footer-fmt]");
-      if (footerFmt) {
-        state.nav = "explore";
-        state.category = "all";
-        state.subCategory = "all";
-        state.format = footerFmt.getAttribute("data-footer-fmt");
-        render();
+        state.format = jumpFmtEl.getAttribute(isDrawerJump ? "data-drawer-jump" : "data-footer-fmt");
+        if (isDrawerJump) setDrawer(false);
+        render({ resetCatScroll: true, resetSubScroll: true });
         document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
         return;
       }
@@ -1610,7 +1746,7 @@
           state.category = "all";
           state.subCategory = "all";
           state.nav = "explore";
-          render();
+          render({ resetCatScroll: true, resetSubScroll: true });
         }
         document.getElementById("limited")?.scrollIntoView({ behavior: "smooth" });
       }
@@ -1684,6 +1820,13 @@
     initHeroMasonry();
     initOfferings();
     renderFaq();
+    enableSwipeRail(document.getElementById("offeringRail"));
+    enableSwipeRail(document.getElementById("categoryStrip"));
+    enableSwipeRail(document.getElementById("subFilterStrip"));
+    window.addEventListener("resize", () => {
+      syncRailFades(document.getElementById("categoryStrip"));
+      syncRailFades(document.getElementById("subFilterStrip"));
+    }, { passive: true });
     render();
   </script>
 </body>
