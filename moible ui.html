@@ -75,6 +75,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      overflow-x: clip;
       box-shadow: 0 24px 64px -18px rgba(35, 41, 32, 0.24);
     }
 
@@ -418,10 +419,10 @@
       </section>
 
       <!-- Curated Catalogue Sections (#collection + #limited) -->
-      <section id="collection" class="px-3 pt-3.5 pb-4 space-y-4"></section>
+      <section id="collection" class="scroll-mt-[72px] px-3 pt-3.5 pb-4 space-y-4"></section>
 
       <!-- Frequently Asked Questions (adapted from index.html #faq) -->
-      <section id="faq" aria-labelledby="faq-heading" class="mx-3 mb-4 rounded-3xl border border-[#DFD7C6] bg-white px-4 py-6 shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
+      <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-[72px] mx-3 mb-4 rounded-3xl border border-[#DFD7C6] bg-white px-4 py-6 shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
         <div class="mb-5">
           <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#113D30] mb-1.5">Frequently Asked Questions</span>
           <h2 id="faq-heading" class="font-cormorant text-[38px] font-bold leading-[0.95] text-[#113D30] tracking-[-0.02em]">FAQ</h2>
@@ -488,7 +489,7 @@
         </div>
 
         <div class="grid grid-cols-2 gap-4 py-5 border-b border-white/10 text-[11.5px]">
-          <div>
+          <div class="min-w-0">
             <h3 class="font-semibold text-white text-[10px] tracking-wider uppercase mb-2.5 opacity-90">Invitations</h3>
             <ul class="space-y-1.5 text-white/60">
               <li><button type="button" data-footer-fmt="websites" class="hover:text-[#DCE89B] transition text-left">Wedding Websites</button></li>
@@ -497,7 +498,7 @@
               <li><button type="button" id="footerCustomLink" class="hover:text-[#DCE89B] transition text-left">Bespoke Custom</button></li>
             </ul>
           </div>
-          <div>
+          <div class="min-w-0">
             <h3 class="font-semibold text-white text-[10px] tracking-wider uppercase mb-2.5 opacity-90">Studio &amp; Help</h3>
             <ul class="space-y-1.5 text-white/60">
               <li><a href="#faq" class="hover:text-[#DCE89B] transition block">FAQ</a></li>
@@ -1251,18 +1252,18 @@
         if (cat.key === "all") continue;
         const catItems = formatItems.filter(t => t.mainCats.includes(cat.key));
         if (catItems.length === 0) continue;
-        if (cat.key === "birthday" || catItems.length > 0 && cat.key === "wedding") {
-          chips.push({ key: `cat:${cat.key}`, label: cat.fullLabel, count: catItems.length });
-        }
-        if (cat.key !== "birthday") {
-          for (const sf of (cat.subFilters || [])) {
-            if (sf.key === "all") continue;
-            const subItems = catItems.filter(t => t.subCats.includes(sf.key));
-            if (subItems.length > 0) {
-              chips.push({ key: `sub:${cat.key}:${sf.key}`, label: sf.label, count: subItems.length });
-            }
+        const subChips = [];
+        for (const sf of (cat.subFilters || [])) {
+          if (sf.key === "all") continue;
+          const subItems = catItems.filter(t => t.subCats.includes(sf.key));
+          if (subItems.length > 0) {
+            subChips.push({ key: `sub:${cat.key}:${sf.key}`, label: sf.label, count: subItems.length });
           }
         }
+        if (catItems.length < formatItems.length || subChips.length === 0) {
+          chips.push({ key: `cat:${cat.key}`, label: cat.fullLabel, count: catItems.length });
+        }
+        if (cat.key !== "birthday") chips.push(...subChips);
       }
       return chips;
     }
@@ -1280,12 +1281,15 @@
       return formatItems;
     }
 
-    function renderCatalogPage() {
+    function renderCatalogPage(opts = {}) {
       const mode = state.catalogPage.mode;
       const titleEl = document.getElementById("catalogPageTitle");
       const subEl = document.getElementById("catalogPageSub");
       const pillEl = document.getElementById("catalogPageCountPill");
       const bodyEl = document.getElementById("catalogPageScroll");
+      const prevScrollTop = opts.resetPageScroll ? 0 : bodyEl.scrollTop;
+      const prevChipEl = document.getElementById("pageFilterStrip");
+      const prevChipScroll = opts.resetChipScroll ? 0 : (prevChipEl ? prevChipEl.scrollLeft : 0);
 
       if (mode === "faq") {
         titleEl.textContent = "Frequently Asked Questions";
@@ -1306,6 +1310,7 @@
             </div>
           </div>
         `;
+        bodyEl.scrollTop = prevScrollTop;
         return;
       }
 
@@ -1325,7 +1330,7 @@
       const chipHtml = chips.map(ch => {
         const active = state.catalogPage.filter === ch.key;
         return `
-          <button type="button" data-action="page-filter" data-val="${ch.key}" aria-pressed="${active}" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium border transition ${active ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
+          <button type="button" data-action="page-filter" data-val="${ch.key}" aria-pressed="${active}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium border transition ${active ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
             <span>${ch.label}</span>
             <span class="text-[9.5px] px-1.5 py-0.5 rounded-full leading-none tabular-nums ${active ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${ch.count}</span>
           </button>
@@ -1340,7 +1345,9 @@
 
       bodyEl.innerHTML = `
         <div class="rounded-2xl bg-white border border-[#DFD7C6] px-2.5 py-2 shadow-sm">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${chipHtml}</div>
+          <div class="swipe-rail-wrap" style="--rail-fade-bg: #FFFFFF;">
+            <div id="pageFilterStrip" class="swipe-rail flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x snap-proximity cursor-grab">${chipHtml}</div>
+          </div>
         </div>
         <div class="${cardContainerCls}">
           <p class="text-[11.5px] ${isBurgundy ? 'text-[#FDF5E0]/85' : 'text-[#6A6D65]'} mb-3 leading-snug">${group.desc}</p>
@@ -1349,13 +1356,23 @@
           </div>
         </div>
       `;
+      bodyEl.scrollTop = prevScrollTop;
+      const pageStrip = document.getElementById("pageFilterStrip");
+      if (pageStrip) {
+        enableSwipeRail(pageStrip);
+        pageStrip.scrollLeft = prevChipScroll;
+        syncRailFades(pageStrip);
+        if (opts.centerChip) {
+          requestAnimationFrame(() => scrollActiveIntoRail(pageStrip, '[aria-pressed="true"]'));
+        }
+      }
     }
 
     function openCatalogPage(mode) {
       state.catalogPage.open = true;
       state.catalogPage.mode = mode;
       state.catalogPage.filter = "all";
-      renderCatalogPage();
+      renderCatalogPage({ resetPageScroll: true, resetChipScroll: true });
       document.getElementById("catalogPageModal").classList.add("open");
       document.getElementById("catalogPageScroll").scrollTop = 0;
       syncBodyLock();
@@ -1410,6 +1427,7 @@
           <div class="preview-spinner" aria-hidden="true"></div>
           <p class="font-lora text-xs font-medium text-[#113D30]">Loading live preview for ${t.title}...</p>
           <p class="text-[10.5px] text-[#6A6D65] truncate max-w-full">${links.previewUrl}</p>
+          <a href="${links.previewUrl}" target="_blank" rel="noopener noreferrer" class="mt-1 px-3 py-1.5 rounded-full border border-[#C6A15B]/70 bg-white text-[10.5px] font-semibold text-[#113D30] hover:bg-[#EFECE5] transition">Open directly &nearr;</a>
         </div>
         <iframe id="fullPreviewIframe" title="${t.title} live preview" src="${links.previewUrl}" allow="autoplay; fullscreen" class="w-full h-full border-0 bg-[#FCFBF8]"></iframe>
       `;
@@ -2032,7 +2050,7 @@
         }
         if (act === "page-filter") {
           state.catalogPage.filter = actEl.getAttribute("data-val");
-          renderCatalogPage();
+          renderCatalogPage({ resetPageScroll: true, centerChip: true });
           return;
         }
         if (act === "preview") {
