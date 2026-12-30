@@ -300,6 +300,10 @@
       cursor: grabbing !important;
       scroll-snap-type: none !important;
     }
+    .swipe-rail.is-auto-scrolling {
+      scroll-snap-type: none !important;
+      scroll-behavior: auto !important;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .masonry-track, .brand-glow, .offering-ring-spin, .catalogue-animate { animation: none !important; }
@@ -937,6 +941,7 @@
       category: "all",
       subCategory: "all",
       nav: "explore",
+      autoScroll: { cat: true, sub: false },
       openFaq: 0,
       signedInUser: null,
       limits: { websites: PAGE_SIZE, pdf: PAGE_SIZE, limited: PAGE_SIZE },
@@ -1308,18 +1313,47 @@
       return true;
     }
 
+    function getLoopHalfWidth(rail) {
+      const halfCount = Number(rail?.dataset?.loopHalfCount || 0);
+      if (!halfCount) return 0;
+      if (rail.children && rail.children.length >= halfCount * 2) {
+        const first = rail.children[0];
+        const cloneStart = rail.children[halfCount];
+        if (first?.getBoundingClientRect && cloneStart?.getBoundingClientRect) {
+          const span = cloneStart.getBoundingClientRect().left - first.getBoundingClientRect().left;
+          if (span > 0) return span;
+        }
+      }
+      return rail.scrollWidth > 0 ? rail.scrollWidth / 2 : 0;
+    }
+
     function syncRailFades(rail) {
       if (!rail) return;
       const wrap = rail.closest(".swipe-rail-wrap");
       const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const isLooping = getLoopHalfWidth(rail) > 0;
       if (wrap) {
-        wrap.classList.toggle("fade-left", rail.scrollLeft > 4);
-        wrap.classList.toggle("fade-right", maxScroll - rail.scrollLeft > 4);
+        wrap.classList.toggle("fade-left", isLooping || rail.scrollLeft > 4);
+        wrap.classList.toggle("fade-right", isLooping || (maxScroll - rail.scrollLeft > 4));
       }
       const hintId = rail.getAttribute("data-swipe-hint");
       if (hintId) {
         const hintEl = document.getElementById(hintId);
         if (hintEl) hintEl.classList.toggle("hidden", maxScroll <= 4);
+      }
+    }
+
+    function pauseRailAuto(rail, resumeMs = 0) {
+      if (!rail?._auto) return;
+      rail._auto.paused = true;
+      clearTimeout(rail._auto.resumeTimer);
+      if (resumeMs > 0) {
+        rail._auto.resumeTimer = setTimeout(() => {
+          if (!rail?._auto) return;
+          const halfWidth = getLoopHalfWidth(rail);
+          rail._auto.virtualX = halfWidth > 0 ? (rail.scrollLeft % halfWidth) : rail.scrollLeft;
+          rail._auto.paused = false;
+        }, resumeMs);
       }
     }
 
@@ -1336,21 +1370,40 @@
       const elCenterOffset = (elRect.left - railRect.left) + elRect.width / 2;
       const targetLeft = Math.max(0, Math.min(maxScroll, rail.scrollLeft + elCenterOffset - rail.clientWidth / 2));
       rail.scrollTo({ left: targetLeft, behavior: "smooth" });
+      if (rail._auto) rail._auto.virtualX = targetLeft;
       syncRailFades(rail);
     }
 
     function enableSwipeRail(rail) {
       if (!rail || rail.dataset.swipeReady) return;
       rail.dataset.swipeReady = "true";
-      rail.addEventListener("scroll", () => syncRailFades(rail), { passive: true });
+      rail._auto = { paused: false, resumeTimer: 0, virtualX: rail.scrollLeft || 0, programmatic: false };
+
+      rail.addEventListener("scroll", () => {
+        if (rail._auto && !rail._auto.programmatic) {
+          rail._auto.virtualX = rail.scrollLeft;
+        }
+        syncRailFades(rail);
+      }, { passive: true });
+
+      rail.addEventListener("touchstart", () => pauseRailAuto(rail, 0), { passive: true });
+      rail.addEventListener("touchend", () => pauseRailAuto(rail, 1200), { passive: true });
+      rail.addEventListener("touchcancel", () => pauseRailAuto(rail, 1200), { passive: true });
+      rail.addEventListener("wheel", () => pauseRailAuto(rail, 1400), { passive: true });
+      rail.addEventListener("mouseenter", () => pauseRailAuto(rail, 0));
 
       let dragging = false;
       let moved = false;
       let startX = 0;
       let startScroll = 0;
 
+      rail.addEventListener("mouseleave", () => {
+        if (!dragging) pauseRailAuto(rail, 600);
+      });
+
       rail.addEventListener("pointerdown", (e) => {
         if (e.pointerType !== "mouse" || e.button !== 0) return;
+        pauseRailAuto(rail, 0);
         dragging = true;
         moved = false;
         startX = e.clientX;
@@ -1374,6 +1427,7 @@
         if (moved) {
           rail.dataset.suppressClickUntil = String(Date.now() + 90);
         }
+        pauseRailAuto(rail, 1200);
         moved = false;
       };
       window.addEventListener("pointerup", endDrag);
@@ -1387,12 +1441,82 @@
       }, true);
     }
 
+    let autoLoopLastTs = 0;
+    function advanceAutoRail(rail, enabled, speed, dt) {
+      if (!enabled || !rail?._auto || rail._auto.paused) return;
+      const halfWidth = getLoopHalfWidth(rail);
+      if (halfWidth <= 0) return;
+      rail._auto.virtualX = (rail._auto.virtualX + speed * dt) % halfWidth;
+      rail._auto.programmatic = true;
+      rail.scrollLeft = rail._auto.virtualX;
+      rail._auto.programmatic = false;
+    }
+
+    function stepAutoRails(now) {
+      if (!document.hidden && autoLoopLastTs) {
+        const dt = Math.min(0.05, Math.max(0, (now - autoLoopLastTs) / 1000));
+        const strip = document.getElementById("categoryStrip");
+        const subWrap = document.getElementById("subFilterWrap");
+        const subStrip = document.getElementById("subFilterStrip");
+        advanceAutoRail(strip, state.autoScroll.cat && state.nav !== "saved", 28, dt);
+        advanceAutoRail(
+          subStrip,
+          state.autoScroll.sub && state.category !== "all" && state.nav !== "saved" && subWrap && !subWrap.classList.contains("hidden"),
+          32,
+          dt
+        );
+      }
+      autoLoopLastTs = now;
+      requestAnimationFrame(stepAutoRails);
+    }
+
+    function renderCategoryButton(c, active, dimUnselected, isClone = false) {
+      const catTotal = c.key === "all" ? TEMPLATES.length : TEMPLATES.filter(t => t.mainCats.includes(c.key)).length;
+      const cloneAttrs = isClone ? ' tabindex="-1" aria-hidden="true"' : "";
+      const pressedAttr = isClone ? "" : ` aria-pressed="${active}"`;
+      return `
+        <button type="button" data-action="cat" data-val="${c.key}"${pressedAttr}${cloneAttrs} class="shrink-0 snap-start min-w-[74px] flex flex-col items-center gap-1 rounded-2xl px-1.5 py-1.5 transition-all duration-200 ${active ? 'bg-[#7A1F2B]/[0.08] border border-[#7A1F2B]/35 shadow-sm' : 'border border-transparent hover:bg-[#FAF8F3]'} ${dimUnselected ? 'opacity-65 hover:opacity-100' : 'opacity-100'}">
+          <div class="relative w-[46px] h-[46px] rounded-full p-[2px] transition-transform duration-200 ${active ? 'bg-[#7A1F2B] ring-2 ring-[#7A1F2B] ring-offset-2 ring-offset-[#FDF8F8] scale-[1.03]' : 'bg-[#E4DCCD]'}">
+            <img referrerpolicy="no-referrer" src="${c.img}" alt="${isClone ? '' : c.label}" class="w-full h-full object-cover rounded-full border-2 border-white pointer-events-none" onerror="handleImgFallback(this)" />
+            ${active ? `
+              <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-[16px] h-[16px] rounded-full bg-[#7A1F2B] text-white border-2 border-white flex items-center justify-center shadow-sm">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>` : catTotal === 0 ? `
+              <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-[1px] rounded-full bg-[#FEF3DD] text-[#7A1F2B] border border-[#DCC48E] text-[7.5px] font-bold uppercase tracking-wider leading-tight shadow-sm whitespace-nowrap">Soon</span>
+              ` : ""}
+          </div>
+          <span class="font-lora text-[10.5px] whitespace-nowrap transition-all ${active ? 'font-semibold bg-[#7A1F2B] text-[#FFF8EE] px-2 py-0.5 rounded-full shadow-sm' : 'text-[#6A6D65] px-1 py-0.5'}">${c.label}</span>
+        </button>
+      `;
+    }
+
+    function renderSubFilterButton(sf, subActive, isClone = false) {
+      const cnt = TEMPLATES.filter(t =>
+        t.mainCats.includes(state.category) &&
+        (state.format === "all" || t.format === state.format) &&
+        (sf.key === "all" || t.subCats.includes(sf.key))
+      ).length;
+      const countPill = cnt > 0
+        ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none tabular-nums ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>`
+        : `<span class="text-[8.5px] font-semibold px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#FEF3DD] text-[#7A1F2B]'}">Soon</span>`;
+      const cloneAttrs = isClone ? ' tabindex="-1" aria-hidden="true"' : "";
+      const pressedAttr = isClone ? "" : ` aria-pressed="${subActive}"`;
+      return `
+        <button type="button" data-action="subcat" data-val="${sf.key}"${pressedAttr}${cloneAttrs} class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : cnt === 0 ? 'bg-white/80 text-[#6A6D65] border-[#E4DCCD] hover:border-[#C6A15B]' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
+          <span>${sf.label}</span>
+          ${countPill}
+        </button>
+      `;
+    }
+
     function render(opts = {}) {
       const strip = document.getElementById("categoryStrip");
       const subWrap = document.getElementById("subFilterWrap");
       const subStrip = document.getElementById("subFilterStrip");
-      const prevCatScroll = opts.resetCatScroll ? 0 : strip.scrollLeft;
-      const prevSubScroll = opts.resetSubScroll ? 0 : subStrip.scrollLeft;
+      const prevCatHalf = getLoopHalfWidth(strip);
+      const prevSubHalf = getLoopHalfWidth(subStrip);
+      const prevCatScroll = opts.resetCatScroll ? 0 : (prevCatHalf > 0 ? strip.scrollLeft % prevCatHalf : strip.scrollLeft);
+      const prevSubScroll = opts.resetSubScroll ? 0 : (prevSubHalf > 0 ? subStrip.scrollLeft % prevSubHalf : subStrip.scrollLeft);
 
       const isCategoryFiltered = state.category !== "all" && state.nav !== "saved";
       const activeCatObj = CATEGORIES.find(c => c.key === state.category) || CATEGORIES[0];
@@ -1414,29 +1538,20 @@
         catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full truncate max-w-[60%] bg-[#EEF0E7] text-[#232920]";
       }
 
-      // Main 6 Category Bubbles (single horizontal swipe strip)
-      strip.innerHTML = CATEGORIES.map(c => {
-        const active = state.category === c.key && state.nav !== "saved";
-        const dimUnselected = isCategoryFiltered && !active;
-        const catTotal = c.key === "all" ? TEMPLATES.length : TEMPLATES.filter(t => t.mainCats.includes(c.key)).length;
-        return `
-          <button type="button" data-action="cat" data-val="${c.key}" aria-pressed="${active}" class="shrink-0 snap-start min-w-[74px] flex flex-col items-center gap-1 rounded-2xl px-1.5 py-1.5 transition-all duration-200 ${active ? 'bg-[#7A1F2B]/[0.08] border border-[#7A1F2B]/35 shadow-sm' : 'border border-transparent hover:bg-[#FAF8F3]'} ${dimUnselected ? 'opacity-65 hover:opacity-100' : 'opacity-100'}">
-            <div class="relative w-[46px] h-[46px] rounded-full p-[2px] transition-transform duration-200 ${active ? 'bg-[#7A1F2B] ring-2 ring-[#7A1F2B] ring-offset-2 ring-offset-[#FDF8F8] scale-[1.03]' : 'bg-[#E4DCCD]'}">
-              <img referrerpolicy="no-referrer" src="${c.img}" alt="${c.label}" class="w-full h-full object-cover rounded-full border-2 border-white pointer-events-none" onerror="handleImgFallback(this)" />
-              ${active ? `
-                <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-[16px] h-[16px] rounded-full bg-[#7A1F2B] text-white border-2 border-white flex items-center justify-center shadow-sm">
-                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>` : catTotal === 0 ? `
-                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-[1px] rounded-full bg-[#FEF3DD] text-[#7A1F2B] border border-[#DCC48E] text-[7.5px] font-bold uppercase tracking-wider leading-tight shadow-sm whitespace-nowrap">Soon</span>
-                ` : ""}
-            </div>
-            <span class="font-lora text-[10.5px] whitespace-nowrap transition-all ${active ? 'font-semibold bg-[#7A1F2B] text-[#FFF8EE] px-2 py-0.5 rounded-full shadow-sm' : 'text-[#6A6D65] px-1 py-0.5'}">${c.label}</span>
-          </button>
-        `;
-      }).join("");
+      // Main 6 Category Bubbles (infinite auto-scroll loop until any filter is chosen/clicked)
+      const catLooping = state.autoScroll.cat && state.nav !== "saved";
+      const catPrimaryHtml = CATEGORIES.map(c => renderCategoryButton(c, state.category === c.key && state.nav !== "saved", isCategoryFiltered && state.category !== c.key, false)).join("");
+      const catCloneHtml = catLooping
+        ? CATEGORIES.map(c => renderCategoryButton(c, state.category === c.key && state.nav !== "saved", isCategoryFiltered && state.category !== c.key, true)).join("")
+        : "";
+      strip.innerHTML = catPrimaryHtml + catCloneHtml;
+      if (catLooping) strip.dataset.loopHalfCount = String(CATEGORIES.length);
+      else delete strip.dataset.loopHalfCount;
+      strip.classList.toggle("is-auto-scrolling", catLooping);
       strip.scrollLeft = prevCatScroll;
+      if (strip._auto) strip._auto.virtualX = strip.scrollLeft;
 
-      // Sub-filter strip (single-row horizontal swipe rail)
+      // Sub-filter strip (infinite auto-scroll loop when category opens until a sub-filter is chosen/clicked)
       if (isCategoryFiltered && subList.length > 0) {
         subWrap.classList.remove("hidden");
         const headingLabels = {
@@ -1449,26 +1564,19 @@
         document.getElementById("subFilterHeading").textContent = headingLabels[activeCatObj.key] || `${activeCatObj.label} Sub-filter`;
         document.getElementById("subFilterCount").textContent = `${subList.length - 1} filters`;
 
-        subStrip.innerHTML = subList.map(sf => {
-          const subActive = state.subCategory === sf.key;
-          const cnt = TEMPLATES.filter(t =>
-            t.mainCats.includes(state.category) &&
-            (state.format === "all" || t.format === state.format) &&
-            (sf.key === "all" || t.subCats.includes(sf.key))
-          ).length;
-          const countPill = cnt > 0
-            ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none tabular-nums ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>`
-            : `<span class="text-[8.5px] font-semibold px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#FEF3DD] text-[#7A1F2B]'}">Soon</span>`;
-          return `
-            <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : cnt === 0 ? 'bg-white/80 text-[#6A6D65] border-[#E4DCCD] hover:border-[#C6A15B]' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
-              <span>${sf.label}</span>
-              ${countPill}
-            </button>
-          `;
-        }).join("");
+        const subLooping = state.autoScroll.sub;
+        const subPrimaryHtml = subList.map(sf => renderSubFilterButton(sf, state.subCategory === sf.key, false)).join("");
+        const subCloneHtml = subLooping ? subList.map(sf => renderSubFilterButton(sf, state.subCategory === sf.key, true)).join("") : "";
+        subStrip.innerHTML = subPrimaryHtml + subCloneHtml;
+        if (subLooping) subStrip.dataset.loopHalfCount = String(subList.length);
+        else delete subStrip.dataset.loopHalfCount;
+        subStrip.classList.toggle("is-auto-scrolling", subLooping);
         subStrip.scrollLeft = prevSubScroll;
+        if (subStrip._auto) subStrip._auto.virtualX = subStrip.scrollLeft;
       } else {
         subWrap.classList.add("hidden");
+        delete subStrip.dataset.loopHalfCount;
+        subStrip.classList.remove("is-auto-scrolling");
       }
 
       syncRailFades(strip);
@@ -1707,7 +1815,17 @@
       state.category = "all";
       state.subCategory = "all";
       state.nav = "explore";
+      state.autoScroll = { cat: true, sub: false };
       state.limits = { websites: PAGE_SIZE, pdf: PAGE_SIZE, limited: PAGE_SIZE };
+      const strip = document.getElementById("categoryStrip");
+      const subStrip = document.getElementById("subFilterStrip");
+      [strip, subStrip].forEach(r => {
+        if (r?._auto) {
+          clearTimeout(r._auto.resumeTimer);
+          r._auto.paused = false;
+          r._auto.virtualX = 0;
+        }
+      });
       render({ resetCatScroll: true, resetSubScroll: true });
     }
 
@@ -1718,22 +1836,27 @@
         const act = actEl.getAttribute("data-action");
         if (act === "cat") {
           const nextCat = actEl.getAttribute("data-val");
-          const catChanged = state.category !== nextCat;
           state.category = nextCat;
           state.subCategory = "all";
           state.nav = "explore";
-          render({ centerCat: true, resetSubScroll: catChanged });
+          state.autoScroll.cat = false;
+          state.autoScroll.sub = nextCat !== "all";
+          render({ centerCat: true, resetSubScroll: true });
           return;
         }
         if (act === "subcat") {
           state.subCategory = actEl.getAttribute("data-val");
           state.nav = "explore";
+          state.autoScroll.cat = false;
+          state.autoScroll.sub = false;
           render({ centerSub: true });
           return;
         }
         if (act === "fmt") {
           state.format = actEl.getAttribute("data-val");
           state.nav = "explore";
+          state.autoScroll.cat = false;
+          state.autoScroll.sub = false;
           render();
           return;
         }
@@ -1793,6 +1916,8 @@
         state.nav = "explore";
         state.category = "all";
         state.subCategory = "all";
+        state.autoScroll.cat = false;
+        state.autoScroll.sub = false;
         state.format = jumpFmtEl.getAttribute(isDrawerJump ? "data-drawer-jump" : "data-footer-fmt");
         if (isDrawerJump) setDrawer(false);
         render({ resetCatScroll: true, resetSubScroll: true });
@@ -1807,6 +1932,8 @@
           state.category = "all";
           state.subCategory = "all";
           state.nav = "explore";
+          state.autoScroll.cat = false;
+          state.autoScroll.sub = false;
           render({ resetCatScroll: true, resetSubScroll: true });
         }
         document.getElementById("limited")?.scrollIntoView({ behavior: "smooth" });
@@ -1883,6 +2010,7 @@
       syncRailFades(document.getElementById("subFilterStrip"));
     }, { passive: true });
     render();
+    requestAnimationFrame(stepAutoRails);
   </script>
 </body>
 </html>
