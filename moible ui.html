@@ -941,7 +941,7 @@
       category: "all",
       subCategory: "all",
       nav: "explore",
-      autoScroll: { cat: true, sub: false },
+      autoScrollCat: true,
       openFaq: 0,
       signedInUser: null,
       limits: { websites: PAGE_SIZE, pdf: PAGE_SIZE, limited: PAGE_SIZE },
@@ -1456,15 +1456,7 @@
       if (!document.hidden && autoLoopLastTs) {
         const dt = Math.min(0.05, Math.max(0, (now - autoLoopLastTs) / 1000));
         const strip = document.getElementById("categoryStrip");
-        const subWrap = document.getElementById("subFilterWrap");
-        const subStrip = document.getElementById("subFilterStrip");
-        advanceAutoRail(strip, state.autoScroll.cat && state.nav !== "saved", 28, dt);
-        advanceAutoRail(
-          subStrip,
-          state.autoScroll.sub && state.category !== "all" && state.nav !== "saved" && subWrap && !subWrap.classList.contains("hidden"),
-          32,
-          dt
-        );
+        advanceAutoRail(strip, state.autoScrollCat && state.nav !== "saved", 28, dt);
       }
       autoLoopLastTs = now;
       requestAnimationFrame(stepAutoRails);
@@ -1490,7 +1482,7 @@
       `;
     }
 
-    function renderSubFilterButton(sf, subActive, isClone = false) {
+    function renderSubFilterButton(sf, subActive) {
       const cnt = TEMPLATES.filter(t =>
         t.mainCats.includes(state.category) &&
         (state.format === "all" || t.format === state.format) &&
@@ -1499,10 +1491,8 @@
       const countPill = cnt > 0
         ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none tabular-nums ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>`
         : `<span class="text-[8.5px] font-semibold px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#FEF3DD] text-[#7A1F2B]'}">Soon</span>`;
-      const cloneAttrs = isClone ? ' tabindex="-1" aria-hidden="true"' : "";
-      const pressedAttr = isClone ? "" : ` aria-pressed="${subActive}"`;
       return `
-        <button type="button" data-action="subcat" data-val="${sf.key}"${pressedAttr}${cloneAttrs} class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : cnt === 0 ? 'bg-white/80 text-[#6A6D65] border-[#E4DCCD] hover:border-[#C6A15B]' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
+        <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : cnt === 0 ? 'bg-white/80 text-[#6A6D65] border-[#E4DCCD] hover:border-[#C6A15B]' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
           <span>${sf.label}</span>
           ${countPill}
         </button>
@@ -1514,9 +1504,8 @@
       const subWrap = document.getElementById("subFilterWrap");
       const subStrip = document.getElementById("subFilterStrip");
       const prevCatHalf = getLoopHalfWidth(strip);
-      const prevSubHalf = getLoopHalfWidth(subStrip);
       const prevCatScroll = opts.resetCatScroll ? 0 : (prevCatHalf > 0 ? strip.scrollLeft % prevCatHalf : strip.scrollLeft);
-      const prevSubScroll = opts.resetSubScroll ? 0 : (prevSubHalf > 0 ? subStrip.scrollLeft % prevSubHalf : subStrip.scrollLeft);
+      const prevSubScroll = opts.resetSubScroll ? 0 : subStrip.scrollLeft;
 
       const isCategoryFiltered = state.category !== "all" && state.nav !== "saved";
       const activeCatObj = CATEGORIES.find(c => c.key === state.category) || CATEGORIES[0];
@@ -1539,7 +1528,7 @@
       }
 
       // Main 6 Category Bubbles (infinite auto-scroll loop until any filter is chosen/clicked)
-      const catLooping = state.autoScroll.cat && state.nav !== "saved";
+      const catLooping = state.autoScrollCat && state.nav !== "saved";
       const catPrimaryHtml = CATEGORIES.map(c => renderCategoryButton(c, state.category === c.key && state.nav !== "saved", isCategoryFiltered && state.category !== c.key, false)).join("");
       const catCloneHtml = catLooping
         ? CATEGORIES.map(c => renderCategoryButton(c, state.category === c.key && state.nav !== "saved", isCategoryFiltered && state.category !== c.key, true)).join("")
@@ -1551,7 +1540,7 @@
       strip.scrollLeft = prevCatScroll;
       if (strip._auto) strip._auto.virtualX = strip.scrollLeft;
 
-      // Sub-filter strip (infinite auto-scroll loop when category opens until a sub-filter is chosen/clicked)
+      // Sub-filter strip (manual horizontal swipe rail, no auto-scroll)
       if (isCategoryFiltered && subList.length > 0) {
         subWrap.classList.remove("hidden");
         const headingLabels = {
@@ -1564,19 +1553,10 @@
         document.getElementById("subFilterHeading").textContent = headingLabels[activeCatObj.key] || `${activeCatObj.label} Sub-filter`;
         document.getElementById("subFilterCount").textContent = `${subList.length - 1} filters`;
 
-        const subLooping = state.autoScroll.sub;
-        const subPrimaryHtml = subList.map(sf => renderSubFilterButton(sf, state.subCategory === sf.key, false)).join("");
-        const subCloneHtml = subLooping ? subList.map(sf => renderSubFilterButton(sf, state.subCategory === sf.key, true)).join("") : "";
-        subStrip.innerHTML = subPrimaryHtml + subCloneHtml;
-        if (subLooping) subStrip.dataset.loopHalfCount = String(subList.length);
-        else delete subStrip.dataset.loopHalfCount;
-        subStrip.classList.toggle("is-auto-scrolling", subLooping);
+        subStrip.innerHTML = subList.map(sf => renderSubFilterButton(sf, state.subCategory === sf.key)).join("");
         subStrip.scrollLeft = prevSubScroll;
-        if (subStrip._auto) subStrip._auto.virtualX = subStrip.scrollLeft;
       } else {
         subWrap.classList.add("hidden");
-        delete subStrip.dataset.loopHalfCount;
-        subStrip.classList.remove("is-auto-scrolling");
       }
 
       syncRailFades(strip);
@@ -1815,17 +1795,14 @@
       state.category = "all";
       state.subCategory = "all";
       state.nav = "explore";
-      state.autoScroll = { cat: true, sub: false };
+      state.autoScrollCat = true;
       state.limits = { websites: PAGE_SIZE, pdf: PAGE_SIZE, limited: PAGE_SIZE };
       const strip = document.getElementById("categoryStrip");
-      const subStrip = document.getElementById("subFilterStrip");
-      [strip, subStrip].forEach(r => {
-        if (r?._auto) {
-          clearTimeout(r._auto.resumeTimer);
-          r._auto.paused = false;
-          r._auto.virtualX = 0;
-        }
-      });
+      if (strip?._auto) {
+        clearTimeout(strip._auto.resumeTimer);
+        strip._auto.paused = false;
+        strip._auto.virtualX = 0;
+      }
       render({ resetCatScroll: true, resetSubScroll: true });
     }
 
@@ -1839,24 +1816,21 @@
           state.category = nextCat;
           state.subCategory = "all";
           state.nav = "explore";
-          state.autoScroll.cat = false;
-          state.autoScroll.sub = nextCat !== "all";
+          state.autoScrollCat = false;
           render({ centerCat: true, resetSubScroll: true });
           return;
         }
         if (act === "subcat") {
           state.subCategory = actEl.getAttribute("data-val");
           state.nav = "explore";
-          state.autoScroll.cat = false;
-          state.autoScroll.sub = false;
+          state.autoScrollCat = false;
           render({ centerSub: true });
           return;
         }
         if (act === "fmt") {
           state.format = actEl.getAttribute("data-val");
           state.nav = "explore";
-          state.autoScroll.cat = false;
-          state.autoScroll.sub = false;
+          state.autoScrollCat = false;
           render();
           return;
         }
@@ -1916,8 +1890,7 @@
         state.nav = "explore";
         state.category = "all";
         state.subCategory = "all";
-        state.autoScroll.cat = false;
-        state.autoScroll.sub = false;
+        state.autoScrollCat = false;
         state.format = jumpFmtEl.getAttribute(isDrawerJump ? "data-drawer-jump" : "data-footer-fmt");
         if (isDrawerJump) setDrawer(false);
         render({ resetCatScroll: true, resetSubScroll: true });
@@ -1932,8 +1905,7 @@
           state.category = "all";
           state.subCategory = "all";
           state.nav = "explore";
-          state.autoScroll.cat = false;
-          state.autoScroll.sub = false;
+          state.autoScrollCat = false;
           render({ resetCatScroll: true, resetSubScroll: true });
         }
         document.getElementById("limited")?.scrollIntoView({ behavior: "smooth" });
