@@ -317,6 +317,469 @@
       .masonry-track, .brand-glow, .offering-ring-spin, .catalogue-animate { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
+
+    /* Dark Mode Palette (Royal Obsidian Forest & Champagne Gold) */
+    html.dark {
+      color-scheme: dark;
+      --bg-ivory: #141B18;
+      --bg-cream: #1B2520;
+      --bg-shell-outer: #090D0B;
+      --brand-charcoal: #F2EFE6;
+      --brand-muted: #A4ACA0;
+      --brand-line: #293630;
+      --brand-beige: #2E3B34;
+    }
+    html.dark body {
+      background: #090D0B;
+      color: #F2EFE6;
+    }
+    html.dark .app-shell {
+      background: #141B18;
+      box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.72);
+    }
+    html.dark #main,
+    html.dark #catalogPageScroll {
+      background-color: #0E1411;
+    }
+    html.dark .app-shell > header {
+      background-color: rgba(20, 27, 24, 0.92);
+      border-color: rgba(220, 196, 142, 0.22);
+      box-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .app-shell > header a span > span:first-child { color: #F5F2EA; }
+    html.dark .app-shell > header a span > span:last-child { color: rgba(220, 196, 142, 0.78); }
+    html.dark #bespokeHeaderBtn { border: 1px solid rgba(220, 196, 142, 0.45); }
+    html.dark #themeToggleBtn,
+    html.dark #menuOpenBtn {
+      background-color: #1D2722;
+      border-color: rgba(220, 196, 142, 0.32);
+      color: #DCC48E;
+    }
+    html.dark #themeToggleBtn:hover,
+    html.dark #menuOpenBtn:hover {
+      background-color: #26342D;
+    }
+
+    /* Hero Dark Mode */
+    html.dark section[aria-labelledby="hero-title"] { border-color: rgba(198, 161, 91, 0.42); }
+    html.dark .masonry-bg { background: #0D1411; }
+    html.dark .masonry-track img { background: #1C2621; }
+    html.dark .homepage-hero-panel {
+      background: rgba(15, 22, 19, 0.74);
+      border-color: #C6A15B;
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.58);
+    }
+    html.dark #hero-title,
+    html.dark #hero-title span { color: #F5F2EA; }
+    html.dark .homepage-hero-panel p { color: rgba(245, 242, 234, 0.84); }
+    html.dark .homepage-hero-panel a[href="#collection"] {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
+    html.dark .homepage-hero-panel a[href="#collection"]:hover { background-color: #EFE2BF; }
+    html.dark .homepage-hero-panel a[data-jump-limited] {
+      background-color: rgba(34, 21, 24, 0.92);
+      border-color: rgba(220, 196, 142, 0.65);
+      color: #F2D28B;
+    }
+
+    /* Filter Card Dark Mode */
+    html.dark section[aria-label="Filter invitation templates"] {
+      background-color: #161E1A;
+      border-color: #2A3630;
+    }
+    html.dark section[aria-label="Filter invitation templates"] > div:first-child {
+      border-color: #26332D;
+    }
+    html.dark section[aria-label="Filter invitation templates"] > div:first-child span:first-child {
+      color: #F2EFE6;
+    }
+    html.dark #catSwipeHint,
+    html.dark #subFilterCount { color: #9DA69B; }
+    html.dark #activeCategoryPill[data-mode="default"] {
+      background-color: #222E29;
+      color: #DCC48E;
+    }
+    html.dark #activeCategoryPill[data-mode="saved"] {
+      background-color: rgba(122, 31, 43, 0.45);
+      color: #F6B9C1;
+    }
+    html.dark #main .swipe-rail-wrap { --rail-fade-bg: #161E1A !important; }
+    html.dark #subFilterWrap .swipe-rail-wrap { --rail-fade-bg: #1A231F !important; }
+    html.dark #categoryStrip button[data-action="cat"]:hover { background-color: rgba(255, 255, 255, 0.05); }
+    html.dark #categoryStrip button[data-action="cat"][aria-pressed="true"] {
+      background-color: rgba(122, 31, 43, 0.28);
+      border-color: rgba(220, 196, 142, 0.55);
+    }
+    html.dark #categoryStrip button[data-action="cat"] > div {
+      --tw-ring-offset-color: #161E1A;
+    }
+    html.dark #categoryStrip button[data-action="cat"]:not([aria-pressed="true"]) > div {
+      background-color: #34433C;
+    }
+    html.dark #categoryStrip button[data-action="cat"] img { border-color: #161E1A; }
+    html.dark #categoryStrip button[data-action="cat"]:not([aria-pressed="true"]) > span:last-child {
+      color: #B6BEB2;
+    }
+    html.dark #subFilterWrap {
+      background-color: #1A231F;
+      border-color: #26332D;
+    }
+    html.dark #subFilterHeading,
+    html.dark #subSwipeHint { color: #E9C682; }
+    html.dark #subFilterStrip button[data-action="subcat"][aria-pressed="false"],
+    html.dark #pageFilterStrip button[data-action="page-filter"][aria-pressed="false"] {
+      background-color: #202B26;
+      border-color: #32413A;
+      color: #E8E5DC;
+    }
+    html.dark #subFilterStrip button[data-action="subcat"][aria-pressed="true"],
+    html.dark #pageFilterStrip button[data-action="page-filter"][aria-pressed="true"] {
+      background-color: #113D30;
+      border-color: #C6A15B;
+      color: #FFF8EE;
+    }
+    html.dark #subFilterStrip button[aria-pressed="false"] span:last-child,
+    html.dark #pageFilterStrip button[aria-pressed="false"] span:last-child {
+      background-color: #151D19;
+      color: #B8C0B5;
+    }
+    html.dark #subFilterStrip button[aria-pressed="false"] span.soon-pill {
+      background-color: #2E221D;
+      color: #F2C97D;
+    }
+    html.dark section[aria-label="Filter invitation templates"] > div:nth-last-child(2) {
+      background-color: #121916;
+      border-color: #26332D;
+    }
+    html.dark #formatTabs {
+      background-color: #1A231F;
+      border-color: #2D3B34;
+    }
+    html.dark #formatTabs button[data-action="fmt"] { color: #A2AAA0; }
+    html.dark #formatTabs button[data-action="fmt"]:hover { color: #F2EFE6; }
+    html.dark #formatTabs button[data-action="fmt"][aria-pressed="true"] {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
+    html.dark section[aria-label="Filter invitation templates"] > div:last-child {
+      background-color: #19221E;
+      border-color: #26332D;
+    }
+    html.dark #resultsLabel { color: #F2EFE6; }
+
+    /* Catalogue Sections & Cards Dark Mode */
+    html.dark #wedding-websites,
+    html.dark #pdf-invitations,
+    html.dark #collection > div.rounded-3xl,
+    html.dark #catalogPageScroll .catalog-page-surface,
+    html.dark #catalogPageScroll .catalog-chip-card {
+      background-color: #161E1A;
+      border-color: #2A3630;
+    }
+    html.dark #pdf-invitations { border-color: rgba(220, 196, 142, 0.38); }
+    html.dark #wedding-websites > div:first-child,
+    html.dark #pdf-invitations > div:first-child,
+    html.dark #collection > div.rounded-3xl > div:first-child {
+      border-color: #27342D;
+    }
+    html.dark #wedding-websites h3,
+    html.dark #pdf-invitations h3,
+    html.dark #collection > div.rounded-3xl h3 { color: #F3EFE6; }
+    html.dark #wedding-websites > div:first-child p,
+    html.dark #pdf-invitations > div:first-child p,
+    html.dark #catalogPageScroll .catalog-page-surface > p { color: #A5ACA3; }
+    html.dark #wedding-websites > div:first-child p.text-\[\#6B7745\],
+    html.dark #pdf-invitations > div:first-child p.text-\[\#6B7745\] { color: #B6C78A; }
+    html.dark #wedding-websites > div:first-child > div > div > span:first-child {
+      background-color: #202D27;
+      color: #DCE89B;
+    }
+    html.dark #pdf-invitations > div:first-child > div > div > span:first-child {
+      background-color: #2C221A;
+      color: #DCC48E;
+    }
+    html.dark #wedding-websites > div:first-child > div > span:last-child,
+    html.dark #pdf-invitations > div:first-child > div > span:last-child {
+      background-color: #222F29;
+      color: #DCC48E;
+    }
+    html.dark .web-coming-banner {
+      background-color: #1D241E;
+      border-color: rgba(220, 196, 142, 0.45);
+    }
+    html.dark .web-coming-banner span { color: #F0C987; }
+    html.dark .web-coming-banner p { color: #F2EFE6; }
+    html.dark .web-coming-banner button { background-color: #1D5643; }
+    html.dark .coming-soon-badge {
+      background-color: #2C221C;
+      border-color: rgba(220, 196, 142, 0.45);
+      color: #F2D28B;
+    }
+    html.dark .coming-soon-badge > span { background-color: #F2D28B; }
+    html.dark .empty-alt-fmt-btn {
+      background-color: #1F2B25;
+      border-color: rgba(220, 196, 142, 0.55);
+      color: #DCC48E;
+    }
+    html.dark #emptyCustomBtn { background-color: #1D5643; color: #FFF8EE; }
+    html.dark #emptyResetBtn {
+      background-color: #202B26;
+      border-color: #33423B;
+      color: #F2EFE6;
+    }
+    html.dark #limited { background-color: #651822; }
+    html.dark article[data-template] {
+      background-color: #1C2520;
+      border-color: #2D3B34;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30);
+    }
+    html.dark #limited article[data-template],
+    html.dark #catalogPageScroll .catalog-page-burgundy article[data-template] {
+      background-color: #22171A;
+      border-color: rgba(220, 196, 142, 0.44);
+    }
+    html.dark article[data-template] > div:first-child { background-color: #121916; }
+    html.dark article[data-template] button[data-action="like"] {
+      background-color: rgba(20, 27, 24, 0.88);
+    }
+    html.dark article[data-template] button[data-action="like"].is-liked { color: #F26D7D; }
+    html.dark article[data-template] button[data-action="like"]:not(.is-liked) { color: #D5DBD3; }
+    html.dark article[data-template] .pdf-pages-pill {
+      background-color: rgba(20, 27, 24, 0.90);
+      color: #F5F2EA;
+    }
+    html.dark article[data-template] h4 { color: #F4F1E8; }
+    html.dark article[data-template] > div:nth-child(2) p { color: #A4ACA0; }
+    html.dark article[data-template] [role="progressbar"] { background-color: rgba(220, 196, 142, 0.18); }
+    html.dark article[data-template] .card-price-std { color: #DCE89B; }
+    html.dark article[data-template] .card-price-prem { color: #F2D28B; }
+    html.dark article[data-template] .card-orig-price { color: #8D968B; }
+    html.dark article[data-template] .card-disc-std { color: #B8C88F; }
+    html.dark article[data-template] .card-disc-prem { color: #DCC48E; }
+    html.dark article[data-template] a[target="_blank"] {
+      background-color: #1D5643;
+      color: #FFF8EE;
+      border: 1px solid rgba(220, 196, 142, 0.30);
+    }
+    html.dark article[data-template] a[target="_blank"]:hover { background-color: #256A53; }
+    html.dark article[data-template] button[data-action="preview"] {
+      background-color: #232E29;
+      border-color: #384840;
+      color: #F2EFE6;
+    }
+    html.dark article[data-template] button[data-action="preview"]:hover { background-color: #2C3A33; }
+    html.dark button[data-action="loadmore"],
+    html.dark #faqSeeMoreBtn {
+      border-color: rgba(220, 196, 142, 0.65);
+      color: #DCC48E;
+    }
+    html.dark button[data-action="loadmore"]:hover,
+    html.dark #faqSeeMoreBtn:hover {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
+
+    /* FAQ & Catalog Page Dark Mode */
+    html.dark #faq,
+    html.dark #catalogPageScroll .faq-page-card {
+      background-color: #161E1A;
+      border-color: #2A3630;
+    }
+    html.dark #faq > div:first-child span { color: #DCC48E; }
+    html.dark #faq-heading,
+    html.dark #faq > div:first-child h3 { color: #F4F1E8; }
+    html.dark #faq > div:first-child p { color: #B6BEB2; }
+    html.dark .faq-light-card {
+      background-color: #1D2722;
+      border-color: rgba(220, 196, 142, 0.34);
+    }
+    html.dark .faq-light-card.faq-item--open {
+      background-color: #222F29;
+      border-color: #DCC48E;
+    }
+    html.dark .faq-light-card .faq-num-badge {
+      background-color: #275344;
+      color: #DCC48E;
+    }
+    html.dark .faq-light-card .faq-q-title { color: #F4F1E8; }
+    html.dark .faq-light-card .faq-a-text { color: #CBD3C7; }
+
+    html.dark #catalogPageModal { background-color: rgba(9, 13, 11, 0.94); }
+    html.dark #catalogPageModal .page-slide-panel {
+      background-color: #0E1411;
+      border-color: rgba(220, 196, 142, 0.22);
+    }
+    html.dark #catalogPageModal header {
+      background-color: rgba(22, 30, 26, 0.95);
+      border-color: #2A3630;
+    }
+    html.dark #backCatalogPageBtn,
+    html.dark #backFullPreviewBtn,
+    html.dark #closeFullPreviewBtn,
+    html.dark #closePreviewBtn,
+    html.dark #closeCustomBtn {
+      background-color: #202B26;
+      border-color: #34443D;
+      color: #F2EFE6;
+    }
+    html.dark #catalogPageTitle { color: #F4F1E8; }
+    html.dark #catalogPageSub { color: #A4ACA0; }
+    html.dark #catalogPageCountPill[data-tone="default"] {
+      background-color: #202E27;
+      color: #DCC48E;
+    }
+    html.dark #catalogPageScroll .swipe-rail-wrap { --rail-fade-bg: #161E1A !important; }
+
+    /* Preview, Full Preview, Custom & Drawer Modals Dark Mode */
+    html.dark #previewModal .modal-sheet,
+    html.dark #customModal .modal-sheet {
+      background-color: #161E1A;
+      border-color: rgba(198, 161, 91, 0.40);
+    }
+    html.dark #previewModal .modal-sheet > div:first-child,
+    html.dark #customModal .modal-sheet > div:first-child {
+      background-color: rgba(22, 30, 26, 0.96);
+      border-color: #2A3630;
+    }
+    html.dark #previewType { color: #B6C78A; }
+    html.dark #previewLikeBtn {
+      background-color: #202B26;
+      border-color: #34443D;
+    }
+    html.dark #previewLikeBtn.is-liked { color: #F26D7D; }
+    html.dark #previewLikeBtn:not(.is-liked) { color: #D5DBD3; }
+    html.dark #previewModal .modal-sheet > div:nth-child(2) {
+      background-color: #101714;
+      border-color: #2A3630;
+    }
+    html.dark #previewTitle,
+    html.dark #previewPrice { color: #F5F2EA; }
+    html.dark #previewOrig { color: #8D968B; }
+    html.dark #previewDiscount {
+      background-color: #253A27;
+      color: #DCE89B;
+    }
+    html.dark #previewMeta {
+      background-color: #1B3B2F;
+      color: #DCC48E;
+    }
+    html.dark #previewDesc { color: #C5CCC0; }
+    html.dark #previewCustomizeBtn,
+    html.dark #fullPreviewCustomizeBtn,
+    html.dark #customForm button[type="submit"] {
+      background-color: #1D5643;
+      color: #FFF8EE;
+    }
+    html.dark #previewCustomizeBtn:hover,
+    html.dark #fullPreviewCustomizeBtn:hover,
+    html.dark #customForm button[type="submit"]:hover { background-color: #256A53; }
+    html.dark #previewLiveBtn {
+      background-color: #202B26;
+      border-color: #394A42;
+      color: #F2EFE6;
+    }
+    html.dark #previewLiveBtn:hover { background-color: #2A3832; }
+
+    html.dark #fullPreviewModal .full-preview-frame {
+      background-color: #161E1A;
+      border-color: rgba(198, 161, 91, 0.35);
+    }
+    html.dark #fullPreviewModal header,
+    html.dark #fullPreviewModal footer {
+      background-color: rgba(22, 30, 26, 0.96);
+      border-color: #2A3630;
+    }
+    html.dark #fullPreviewPill {
+      background-color: #1F2A25;
+      border-color: #32413A;
+      color: #DCC48E;
+    }
+    html.dark #fullPreviewExternalLink {
+      background-color: #1E2823;
+      border-color: rgba(198, 161, 91, 0.55);
+      color: #DCC48E;
+    }
+    html.dark #fullPreviewStage,
+    html.dark #fullPreviewLoader {
+      background-color: #121916;
+    }
+    html.dark #fullPreviewLoader p:first-of-type { color: #DCC48E; }
+    html.dark #fullPreviewLoader p:last-of-type { color: #9DA69B; }
+    html.dark #fullPreviewLoader a {
+      background-color: #1E2823;
+      border-color: rgba(198, 161, 91, 0.55);
+      color: #DCC48E;
+    }
+    html.dark #fullPreviewFooterTitle { color: #F4F1E8; }
+    html.dark #fullPreviewFooterPrice { color: #DCC48E; }
+    html.dark #fullPreviewFooterType { color: #A4ACA0; }
+
+    html.dark #customModal .modal-sheet > div:first-child p:first-child { color: #F0C987; }
+    html.dark #customModal .modal-sheet > div:first-child h3 { color: #F4F1E8; }
+    html.dark #customModal .modal-sheet > div:first-child p:last-child { color: #A4ACA0; }
+    html.dark #customForm label { color: #A8B1A4; }
+    html.dark #customForm input,
+    html.dark #customForm select,
+    html.dark #customForm textarea {
+      background-color: #1E2823;
+      border-color: #33423B;
+      color: #F3EFE6;
+    }
+    html.dark #customForm input::placeholder,
+    html.dark #customForm textarea::placeholder { color: #7E877C; }
+    html.dark #cfWhatsappBtn {
+      border-color: rgba(220, 196, 142, 0.65);
+      color: #DCC48E;
+    }
+
+    html.dark #mobile-nav-drawer .drawer-panel {
+      background-color: #141B18;
+      border-color: rgba(220, 196, 142, 0.22);
+    }
+    html.dark #mobile-nav-drawer .drawer-panel > div:first-child > div { border-color: #26332D; }
+    html.dark #mobile-nav-drawer .drawer-brand-title { color: #F4F1E8; }
+    html.dark #mobile-nav-drawer .drawer-brand-sub { color: rgba(220, 196, 142, 0.78); }
+    html.dark #mobile-nav-drawer [data-close-drawer="true"]:not(:first-child),
+    html.dark #mobile-nav-drawer button[data-drawer-jump],
+    html.dark #mobile-nav-drawer #drawerCustomBtn { color: #EAE7DE; }
+    html.dark #mobile-nav-drawer button[data-drawer-jump]:hover,
+    html.dark #mobile-nav-drawer #drawerCustomBtn:hover,
+    html.dark #mobile-nav-drawer a[data-close-drawer="true"]:hover { background-color: rgba(255, 255, 255, 0.06); }
+    html.dark #mobile-nav-drawer .drawer-section-label { color: #9DA69B; }
+    html.dark #mobile-nav-drawer a[href^="tel:"] { background-color: #1D5643; }
+    html.dark #drawerThemeBtn,
+    html.dark #drawerAuthBtn {
+      background-color: #1E2823;
+      border-color: #33423B;
+      color: #F2EFE6;
+    }
+    html.dark #drawerThemeBtn:hover,
+    html.dark #drawerAuthBtn:hover { background-color: #26332D; }
+    html.dark #drawerThemeBadge {
+      background-color: #113D30;
+      color: #DCC48E;
+      border-color: rgba(220, 196, 142, 0.45);
+    }
+    html.dark #mobile-nav-drawer .drawer-footer-bar {
+      background-color: #111815;
+      border-color: #26332D;
+    }
+    html.dark #mobile-nav-drawer .drawer-footer-bar p { color: #9DA69B; }
+
+    /* Bottom Nav & Footer Dark Mode */
+    html.dark #bottomNav {
+      background-color: rgba(20, 27, 24, 0.94);
+      border-color: rgba(220, 196, 142, 0.20);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+    }
+    html.dark #bottomNav button,
+    html.dark #bottomNav a { color: #A4ACA0; }
+    html.dark #bottomNav button[aria-current="page"] { color: #DCC48E; }
+    html.dark footer[role="contentinfo"] {
+      background-color: #0B271F;
+      border-color: rgba(220, 196, 142, 0.35);
+    }
   </style>
 </head>
 <body id="top">
@@ -335,10 +798,13 @@
           </span>
         </a>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="bespokeHeaderBtn" type="button" class="text-[11px] font-semibold text-[#FFF8EE] bg-[#7A1F2B] hover:opacity-95 active:scale-[0.98] px-3 py-1.5 rounded-full transition flex items-center gap-1.5 shadow-sm">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="bespokeHeaderBtn" type="button" class="text-[10.5px] sm:text-[11px] font-semibold text-[#FFF8EE] bg-[#7A1F2B] hover:opacity-95 active:scale-[0.98] px-2.5 sm:px-3 py-1.5 rounded-full transition flex items-center gap-1.5 shadow-sm">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#DCC48E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
             <span>Custom Invite</span>
+          </button>
+          <button id="themeToggleBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode" class="w-9 h-9 rounded-xl border border-[#DCDED3] bg-white/95 text-[#232920] flex items-center justify-center hover:bg-[#232920]/5 active:scale-95 transition shadow-sm shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
           <button id="menuOpenBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="w-9 h-9 rounded-xl border border-[#DCDED3] bg-white/95 text-[#232920] flex items-center justify-center hover:bg-[#232920]/5 active:scale-95 transition shadow-sm">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
@@ -679,15 +1145,15 @@
               <img referrerpolicy="no-referrer" src="https://patrikastudio.com/_next/image?url=%2FPS.png&w=3840&q=75" alt="PS" class="w-full h-full object-contain" onerror="this.style.display='none';this.parentElement.textContent='PS';" />
             </div>
             <span class="flex flex-col leading-none">
-              <span class="text-[19px] font-semibold tracking-[-1px] text-[#232920]">Patrika</span>
-              <span class="mt-[3px] text-[7px] tracking-[4px] text-[#232920]/60 uppercase">STUDIO</span>
+              <span class="drawer-brand-title text-[19px] font-semibold tracking-[-1px] text-[#232920]">Patrika</span>
+              <span class="drawer-brand-sub mt-[3px] text-[7px] tracking-[4px] text-[#232920]/60 uppercase">STUDIO</span>
             </span>
           </div>
           <button type="button" data-close-drawer="true" aria-label="Close menu" class="w-8 h-8 rounded-full text-[#6A6D65] hover:text-[#232920] hover:bg-[#232920]/5 flex items-center justify-center text-lg">&times;</button>
         </div>
 
         <div class="px-4 py-4 space-y-1 border-b border-[#DCDED3]/75">
-          <span class="block px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#6A6D65]">Menu</span>
+          <span class="drawer-section-label block px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#6A6D65]">Menu</span>
           <button type="button" data-drawer-jump="all" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#232920] hover:bg-[#232920]/5 transition text-left">
             <svg class="w-4 h-4 text-[#6B7745]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
             <span>Browse All Templates (22)</span>
@@ -715,7 +1181,7 @@
         </div>
 
         <div class="p-4 space-y-2.5">
-          <span class="block px-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#6A6D65]">Contact &amp; Account</span>
+          <span class="drawer-section-label block px-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#6A6D65]">Contact &amp; Account</span>
           <a href="tel:+918859817950" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#232920] text-white font-medium text-xs hover:bg-[#384232] transition shadow-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
             <span>Call Us</span>
@@ -724,13 +1190,22 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/></svg>
             <span>WhatsApp Us</span>
           </a>
+          <button id="drawerThemeBtn" type="button" aria-pressed="false" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl border border-[#DCDED3] bg-white text-[#232920] font-medium text-xs hover:bg-[#232920]/5 transition shadow-sm">
+            <span class="flex items-center gap-2">
+              <span id="drawerThemeIcon" class="flex items-center justify-center" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </span>
+              <span id="drawerThemeLabel">Dark Mode</span>
+            </span>
+            <span id="drawerThemeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-[#DCDED3] bg-[#EEF0E7] text-[#465039]">Off</span>
+          </button>
           <button id="drawerAuthBtn" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#DCDED3] bg-white text-[#232920] font-medium text-xs hover:bg-[#232920]/5 transition shadow-sm">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             <span id="drawerAuthLabel">Continue with Google</span>
           </button>
         </div>
       </div>
-      <div class="px-5 py-3.5 border-t border-[#DCDED3]/75 bg-white/70 text-center">
+      <div class="drawer-footer-bar px-5 py-3.5 border-t border-[#DCDED3]/75 bg-white/70 text-center">
         <p class="text-[11px] text-[#6A6D65]">© 2026 Patrika Studio. All rights reserved.</p>
       </div>
     </aside>
@@ -979,6 +1454,7 @@
       category: "all",
       subCategory: "all",
       nav: "explore",
+      theme: "light",
       autoScrollCat: true,
       catalogPage: { open: false, mode: "websites", filter: "all" },
       openFaq: 0,
@@ -992,7 +1468,39 @@
       if (savedLikes) state.likes = JSON.parse(savedLikes);
       const savedUser = localStorage.getItem("patrika_demo_user");
       if (savedUser) state.signedInUser = JSON.parse(savedUser);
+      const savedTheme = localStorage.getItem("patrika_theme");
+      if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
     } catch (e) {}
+
+    function applyTheme(theme, opts = {}) {
+      state.theme = theme === "dark" ? "dark" : "light";
+      const isDark = state.theme === "dark";
+      document.documentElement?.classList?.toggle("dark", isDark);
+      const metaTheme = document.querySelector?.('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0D1411" : "#113D30");
+      try { localStorage.setItem("patrika_theme", state.theme); } catch (e) {}
+
+      const sunSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+      const moonSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
+      const headerBtn = document.getElementById("themeToggleBtn");
+      if (headerBtn) {
+        headerBtn.setAttribute("aria-pressed", String(isDark));
+        headerBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        headerBtn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+        headerBtn.innerHTML = isDark ? sunSvg : moonSvg;
+      }
+      const drawerBtn = document.getElementById("drawerThemeBtn");
+      if (drawerBtn) drawerBtn.setAttribute("aria-pressed", String(isDark));
+      const drawerIcon = document.getElementById("drawerThemeIcon");
+      if (drawerIcon) drawerIcon.innerHTML = (isDark ? sunSvg : moonSvg).replace('width="16" height="16"', 'width="14" height="14"');
+      const drawerLabel = document.getElementById("drawerThemeLabel");
+      if (drawerLabel) drawerLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+      const drawerBadge = document.getElementById("drawerThemeBadge");
+      if (drawerBadge) drawerBadge.textContent = isDark ? "On" : "Off";
+
+      if (!opts.silent) showToast(isDark ? "Dark mode enabled" : "Light mode enabled");
+    }
 
     function persistLikes() {
       try { localStorage.setItem("patrika_market_likes_v2", JSON.stringify(state.likes)); } catch (e) {}
@@ -1092,7 +1600,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
             </button>
 
-            <button type="button" data-action="like" data-id="${t.id}" aria-label="${liked ? 'Remove from saved' : 'Save'} ${t.title}" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 flex items-center justify-center shadow-md active:scale-95 transition ${liked ? 'text-[#7A1F2B]' : 'text-[#6A6D65]'}">
+            <button type="button" data-action="like" data-id="${t.id}" aria-label="${liked ? 'Remove from saved' : 'Save'} ${t.title}" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 flex items-center justify-center shadow-md active:scale-95 transition ${liked ? 'is-liked text-[#7A1F2B]' : 'text-[#6A6D65]'}">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
 
@@ -1101,7 +1609,7 @@
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#DCE89B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                 <span>Web</span>
               </span>` : t.pages ? `
-              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[9.5px] font-semibold text-[#232920] shadow-sm">${t.pages} pages</span>
+              <span class="pdf-pages-pill absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[9.5px] font-semibold text-[#232920] shadow-sm">${t.pages} pages</span>
             ` : t.format === "limited" ? `
               <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-[#7A1F2B] text-[#FDF5E0] text-[9.5px] font-semibold shadow-sm">Premium</span>
             ` : ""}
@@ -1115,7 +1623,7 @@
                 <div class="mt-2">
                   <div class="flex justify-between text-[9.5px] font-medium mb-1 tabular-nums">
                     <span class="text-[#6A6D65]">${t.sold} / 100 Sold</span>
-                    <span class="text-[#7A1F2B] font-semibold">${t.left} Left</span>
+                    <span class="card-disc-prem text-[#7A1F2B] font-semibold">${t.left} Left</span>
                   </div>
                   <div role="progressbar" aria-valuenow="${t.sold}" aria-valuemin="0" aria-valuemax="100" aria-label="Limited edition capacity" class="h-1.5 w-full rounded-full bg-[#EBD9B4]/60 overflow-hidden">
                     <div class="h-full rounded-full bg-[#7A1F2B]" style="width:${t.sold}%"></div>
@@ -1126,10 +1634,10 @@
             <div class="mt-2.5">
               <div class="flex items-baseline justify-between gap-1 tabular-nums">
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-[13.5px] font-bold ${isBurgundy ? 'text-[#7A1F2B]' : 'text-[#6B7745]'}">${rupee(t.price)}</span>
-                  <span class="text-[10px] text-[#6A6D65] line-through">${rupee(t.origPrice)}</span>
+                  <span class="text-[13.5px] font-bold ${isBurgundy ? 'card-price-prem text-[#7A1F2B]' : 'card-price-std text-[#6B7745]'}">${rupee(t.price)}</span>
+                  <span class="card-orig-price text-[10px] text-[#6A6D65] line-through">${rupee(t.origPrice)}</span>
                 </div>
-                <span class="text-[9px] font-semibold ${isBurgundy ? 'text-[#7A1F2B]' : 'text-[#465039]'}">${discountPct(t)}% OFF</span>
+                <span class="text-[9px] font-semibold ${isBurgundy ? 'card-disc-prem text-[#7A1F2B]' : 'card-disc-std text-[#465039]'}">${discountPct(t)}% OFF</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 mt-2">
                 <a href="${links.editorUrl}" target="_blank" rel="noopener noreferrer" class="h-8 rounded-lg bg-[#232920] hover:bg-[#465039] text-white text-[10.5px] font-semibold flex items-center justify-center transition">Customize</a>
@@ -1147,12 +1655,12 @@
       const num = String(idx + 1).padStart(2, "0") + ".";
       const wrapCls = isDark
         ? `bg-[#113D30] border ${isOpen ? 'border-[#DDC48C] shadow-md' : 'border-[#113D30]'}`
-        : `bg-[#FFFCF3] border ${isOpen ? 'border-[#DDC48C] bg-[#FEF3DD]/70 shadow-md' : 'border-[#DDC48C]/60'}`;
+        : `faq-light-card bg-[#FFFCF3] border ${isOpen ? 'border-[#DDC48C] bg-[#FEF3DD]/70 shadow-md' : 'border-[#DDC48C]/60'}`;
       const badgeCls = isDark
         ? "bg-[#DDC48C] text-[#00241A]"
-        : "bg-[#113D30] text-[#FFFCF3]";
-      const titleCls = isDark ? "text-[#FFFCF3]" : "text-[#113D30]";
-      const ansCls = isDark ? "text-[#FEF3DD]/95" : "text-[#113D30]/90";
+        : "faq-num-badge bg-[#113D30] text-[#FFFCF3]";
+      const titleCls = isDark ? "text-[#FFFCF3]" : "faq-q-title text-[#113D30]";
+      const ansCls = isDark ? "text-[#FEF3DD]/95" : "faq-a-text text-[#113D30]/90";
       const iconCls = isOpen
         ? "bg-[#DDC48C] text-[#00241A]"
         : isDark
@@ -1297,9 +1805,10 @@
         titleEl.textContent = "Frequently Asked Questions";
         subEl.textContent = "Everything you need to know";
         pillEl.textContent = `${FAQS.length} FAQs`;
+        pillEl.dataset.tone = "faq";
         pillEl.className = "px-2.5 py-1 rounded-full bg-[#113D30] text-[#DCC48E] text-[10px] font-bold shrink-0 tabular-nums";
         bodyEl.innerHTML = `
-          <div class="rounded-3xl border border-[#DFD7C6] bg-white p-4 shadow-[0_2px_14px_rgba(35,41,32,0.05)] space-y-2.5">
+          <div class="faq-page-card rounded-3xl border border-[#DFD7C6] bg-white p-4 shadow-[0_2px_14px_rgba(35,41,32,0.05)] space-y-2.5">
             ${FAQS.map((item, idx) => buildFaqItemHtml(item, idx)).join("")}
           </div>
           <div class="rounded-2xl bg-[#113D30] border border-[#DDC48C] p-4 text-[#FFFCF3] shadow-sm">
@@ -1324,6 +1833,7 @@
       titleEl.textContent = group.title;
       subEl.textContent = group.tag;
       pillEl.textContent = `${visibleItems.length} ${group.format === "pdf" ? "cards" : "designs"}`;
+      pillEl.dataset.tone = group.isBurgundy ? "burgundy" : "default";
       pillEl.className = group.isBurgundy
         ? "px-2.5 py-1 rounded-full bg-[#7A1F2B] text-[#FDF5E0] text-[10px] font-bold shrink-0 tabular-nums"
         : "px-2.5 py-1 rounded-full bg-[#EEF0E7] text-[#113D30] text-[10px] font-bold shrink-0 tabular-nums";
@@ -1340,13 +1850,13 @@
       }).join("");
 
       const cardContainerCls = isBurgundy
-        ? "rounded-3xl border-2 border-[#DCC48E]/75 bg-[#7A1F2B] p-3.5 shadow-md"
+        ? "catalog-page-burgundy rounded-3xl border-2 border-[#DCC48E]/75 bg-[#7A1F2B] p-3.5 shadow-md"
         : group.format === "pdf"
-          ? "rounded-3xl border border-[#DCC48E]/75 bg-[#FFFDF9] p-3.5 shadow-[0_2px_14px_rgba(35,41,32,0.05)]"
-          : "rounded-3xl border border-[#DFD7C6] bg-white p-3.5 shadow-[0_2px_14px_rgba(35,41,32,0.05)]";
+          ? "catalog-page-surface rounded-3xl border border-[#DCC48E]/75 bg-[#FFFDF9] p-3.5 shadow-[0_2px_14px_rgba(35,41,32,0.05)]"
+          : "catalog-page-surface rounded-3xl border border-[#DFD7C6] bg-white p-3.5 shadow-[0_2px_14px_rgba(35,41,32,0.05)]";
 
       bodyEl.innerHTML = `
-        <div class="rounded-2xl bg-white border border-[#DFD7C6] px-2.5 py-2 shadow-sm">
+        <div class="catalog-chip-card rounded-2xl bg-white border border-[#DFD7C6] px-2.5 py-2 shadow-sm">
           <div class="swipe-rail-wrap" style="--rail-fade-bg: #FFFFFF;">
             <div id="pageFilterStrip" class="swipe-rail flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x snap-proximity cursor-grab">${chipHtml}</div>
           </div>
@@ -1445,7 +1955,7 @@
       if (!activePreviewId) return;
       const liked = Boolean(state.likes[activePreviewId]);
       const btn = document.getElementById("previewLikeBtn");
-      btn.className = `w-8 h-8 rounded-full border border-[#DCDED3] bg-white flex items-center justify-center shadow-sm ${liked ? 'text-[#7A1F2B]' : 'text-[#6A6D65]'}`;
+      btn.className = `w-8 h-8 rounded-full border border-[#DCDED3] bg-white flex items-center justify-center shadow-sm ${liked ? 'is-liked text-[#7A1F2B]' : 'text-[#6A6D65]'}`;
       btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
     }
 
@@ -1695,7 +2205,7 @@
       ).length;
       const countPill = cnt > 0
         ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full leading-none tabular-nums ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#EEF0E7] text-[#6A6D65]'}">${cnt}</span>`
-        : `<span class="text-[8.5px] font-semibold px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#FEF3DD] text-[#7A1F2B]'}">Soon</span>`;
+        : `<span class="soon-pill text-[8.5px] font-semibold px-1.5 py-0.5 rounded-full leading-none ${subActive ? 'bg-white/15 text-[#DCC48E]' : 'bg-[#FEF3DD] text-[#7A1F2B]'}">Soon</span>`;
       return `
         <button type="button" data-action="subcat" data-val="${sf.key}" aria-pressed="${subActive}" class="shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-medium border transition-all ${subActive ? 'bg-[#113D30] text-[#FFF8EE] border-[#113D30] shadow-sm font-semibold' : cnt === 0 ? 'bg-white/80 text-[#6A6D65] border-[#E4DCCD] hover:border-[#C6A15B]' : 'bg-white text-[#232920] border-[#DFD7C6] hover:border-[#C6A15B]'}">
           <span>${sf.label}</span>
@@ -1721,14 +2231,17 @@
       const catPill = document.getElementById("activeCategoryPill");
       if (state.nav === "saved") {
         catPill.textContent = "Saved Favourites";
+        catPill.dataset.mode = "saved";
         catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#7A1F2B]/10 text-[#7A1F2B] truncate max-w-[60%]";
       } else if (isCategoryFiltered) {
         catPill.textContent = (state.subCategory !== "all" && activeSubObj)
           ? `${activeCatObj.label} › ${activeSubObj.fullLabel}`
           : activeCatObj.fullLabel;
+        catPill.dataset.mode = "filtered";
         catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#7A1F2B] text-[#FFF8EE] shadow-sm truncate max-w-[60%]";
       } else {
         catPill.textContent = "All Occasions";
+        catPill.dataset.mode = "default";
         catPill.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full truncate max-w-[60%] bg-[#EEF0E7] text-[#232920]";
       }
 
@@ -1780,9 +2293,12 @@
         ["websites", "Web"],
         ["pdf", "PDF"],
         ["limited", "Premium"]
-      ].map(([k, lbl]) => `
-        <button type="button" data-action="fmt" data-val="${k}" class="py-2 rounded-lg text-[11px] font-semibold transition ${state.format === k && state.nav !== 'saved' ? 'bg-[#232920] text-white shadow-sm' : 'text-[#6A6D65] hover:text-[#232920]'}">${lbl}</button>
-      `).join("");
+      ].map(([k, lbl]) => {
+        const isActive = state.format === k && state.nav !== "saved";
+        return `
+        <button type="button" data-action="fmt" data-val="${k}" aria-pressed="${isActive}" class="py-2 rounded-lg text-[11px] font-semibold transition ${isActive ? 'bg-[#232920] text-white shadow-sm' : 'text-[#6A6D65] hover:text-[#232920]'}">${lbl}</button>
+      `;
+      }).join("");
 
       const allMatching = TEMPLATES.filter(filterMatches);
       const hasFilters = state.format !== "all" || state.category !== "all" || state.subCategory !== "all" || state.nav === "saved";
@@ -1852,12 +2368,12 @@
           })).filter(f => f.count > 0);
 
           const altBtnsHtml = altFormats.map(f => `
-            <button type="button" data-action="fmt" data-val="${f.format}" class="inline-flex items-center justify-center rounded-xl border border-[#C6A15B]/75 bg-[#FFFCF3] px-3.5 py-2.5 text-xs font-semibold text-[#113D30] hover:bg-[#FEF3DD] transition">View ${f.count} ${f.label}${f.count > 1 ? 's' : ''}</button>
+            <button type="button" data-action="fmt" data-val="${f.format}" class="empty-alt-fmt-btn inline-flex items-center justify-center rounded-xl border border-[#C6A15B]/75 bg-[#FFFCF3] px-3.5 py-2.5 text-xs font-semibold text-[#113D30] hover:bg-[#FEF3DD] transition">View ${f.count} ${f.label}${f.count > 1 ? 's' : ''}</button>
           `).join("");
 
           collectionEl.innerHTML = `
             <div class="rounded-3xl border border-[#DFD7C6] bg-white px-5 py-8 text-center shadow-[0_2px_14px_rgba(35,41,32,0.05)]">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3DD] border border-[#DCC48E] text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1F2B]">
+              <span class="coming-soon-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3DD] border border-[#DCC48E] text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1F2B]">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#7A1F2B]"></span>
                 Coming Soon
               </span>
@@ -1896,7 +2412,7 @@
         const showPaginated = state.format === "all" && state.category === "all" && state.subCategory === "all";
         const hasWebsiteMatch = allMatching.some(t => t.format === "websites");
         const webComingSoonBanner = (state.category !== "all" && state.format === "all" && !hasWebsiteMatch) ? `
-          <div class="rounded-2xl border border-[#DCC48E]/80 bg-[#FFFCF3] px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm">
+          <div class="web-coming-banner rounded-2xl border border-[#DCC48E]/80 bg-[#FFFCF3] px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm">
             <div class="min-w-0">
               <span class="inline-block text-[9px] font-bold uppercase tracking-[0.14em] text-[#7A1F2B]">Website Invites · Coming Soon</span>
               <p class="text-[11.5px] font-medium text-[#232920] leading-snug mt-0.5">No ${activeSubjectLabel} website invite yet — available cards shown below.</p>
@@ -1976,11 +2492,11 @@
       // Bottom nav
       const savedCount = Object.values(state.likes).filter(Boolean).length;
       document.getElementById("bottomNav").innerHTML = `
-        <button type="button" data-action="nav" data-val="explore" class="flex flex-col items-center gap-1 py-0.5 ${state.nav === 'explore' ? 'text-[#7A1F2B] font-semibold' : 'text-[#6A6D65]'}">
+        <button type="button" data-action="nav" data-val="explore" ${state.nav === 'explore' ? 'aria-current="page"' : ''} class="flex flex-col items-center gap-1 py-0.5 ${state.nav === 'explore' ? 'text-[#7A1F2B] font-semibold' : 'text-[#6A6D65]'}">
           ${navIcon("explore")}
           <span class="text-[10px]">Explore</span>
         </button>
-        <button type="button" data-action="nav" data-val="saved" class="flex flex-col items-center gap-1 py-0.5 ${state.nav === 'saved' ? 'text-[#7A1F2B] font-semibold' : 'text-[#6A6D65]'}">
+        <button type="button" data-action="nav" data-val="saved" ${state.nav === 'saved' ? 'aria-current="page"' : ''} class="flex flex-col items-center gap-1 py-0.5 ${state.nav === 'saved' ? 'text-[#7A1F2B] font-semibold' : 'text-[#6A6D65]'}">
           ${navIcon("saved")}
           <span class="text-[10px]">Saved (${savedCount})</span>
         </button>
@@ -2136,6 +2652,8 @@
     document.getElementById("drawerCustomBtn").addEventListener("click", () => { setDrawer(false); openCustomModal(); });
 
     document.getElementById("menuOpenBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+    document.getElementById("drawerThemeBtn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     document.getElementById("drawerAuthBtn").addEventListener("click", () => { setDrawer(false); openSignInModal(); });
     document.getElementById("closeSignInBtn").addEventListener("click", () => { document.getElementById("signInModal").classList.remove("open"); syncBodyLock(); });
     document.getElementById("signInModal").addEventListener("click", (e) => {
@@ -2189,6 +2707,7 @@
       else if (document.getElementById("catalogPageModal").classList.contains("open")) closeCatalogPage(false);
     });
 
+    applyTheme(state.theme, { silent: true });
     initHeroMasonry();
     initOfferings();
     renderFaq();
