@@ -823,6 +823,112 @@
       background-color: #0B271F;
       border-color: rgba(220, 196, 142, 0.35);
     }
+
+    /* Upgraded Mobile Template Customize Editor (#editorModal & #publishSheet) */
+    #editorModal {
+      background: rgba(15, 20, 18, 0.88);
+    }
+    .editor-shell {
+      height: 100vh;
+      height: 100dvh;
+    }
+    html.dark #editorModal .editor-shell {
+      background-color: #0E1411;
+      border-color: rgba(220, 196, 142, 0.22);
+    }
+    html.dark #editorModal .editor-topbar,
+    html.dark #editorModal .editor-mode-bar,
+    html.dark #editorModal .editor-footer {
+      background-color: rgba(20, 27, 24, 0.96);
+      border-color: #2A3630;
+    }
+    html.dark #editorModal .editor-back-btn {
+      background-color: #1E2823;
+      border-color: #32413A;
+      color: #F2EFE6;
+    }
+    html.dark #editorModal #editorTitle { color: #F5F2EA; }
+    html.dark #editorModal #editorSubtitle { color: #A4ACA0; }
+    html.dark #editorModal .editor-seg-wrap {
+      background-color: #121916;
+      border-color: #2B3932;
+    }
+    html.dark #editorModal .editor-seg-btn[aria-pressed="false"] { color: #A2AAA0; }
+    html.dark #editorModal .editor-seg-btn[aria-pressed="true"] {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
+    html.dark #editorModal .editor-save-pill {
+      background-color: #222B23;
+      border-color: rgba(220, 196, 142, 0.35);
+      color: #DCC48E;
+    }
+    html.dark #editorModal .editor-step-pill[aria-pressed="false"] {
+      background-color: #1B2420;
+      border-color: #2F3E37;
+      color: #C7CFC4;
+    }
+    html.dark #editorModal .editor-step-pill[aria-pressed="true"] {
+      background-color: #113D30;
+      border-color: #C6A15B;
+      color: #FFF8EE;
+    }
+    html.dark #editorModal .editor-card {
+      background-color: #161E1A;
+      border-color: #2A3630;
+    }
+    html.dark #editorModal .editor-card h4 { color: #F4F1E8; }
+    html.dark #editorModal .editor-card p.editor-hint { color: #A4ACA0; }
+    html.dark #editorModal .editor-mini-preview {
+      background-color: #161E1A;
+      border-color: rgba(220, 196, 142, 0.30);
+    }
+    html.dark #editorModal label { color: #B4BCB0; }
+    html.dark #editorModal input,
+    html.dark #editorModal textarea,
+    html.dark #editorModal select {
+      background-color: #1E2823;
+      border-color: #33423B;
+      color: #F3EFE6;
+    }
+    html.dark #editorModal .editor-char-count { color: #9DA69B; }
+    html.dark #editorModal .editor-nav-back {
+      background-color: #1E2823;
+      border-color: #33423B;
+      color: #F2EFE6;
+    }
+    html.dark #editorModal .editor-nav-next {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
+    html.dark #editorModal .editor-publish-btn {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
+    html.dark #publishSheet .publish-card {
+      background-color: #161E1A;
+      border-color: rgba(198, 161, 91, 0.40);
+      color: #F3EFE6;
+    }
+    html.dark #publishSheet .publish-close-btn {
+      background-color: #202B26;
+      border-color: #33423B;
+      color: #F2EFE6;
+    }
+    html.dark #publishSheet .publish-url-box {
+      background-color: #1E2823;
+      border-color: rgba(220, 196, 142, 0.38);
+      color: #F3EFE6;
+    }
+    html.dark #publishSheet .publish-feature-box {
+      background-color: #1A231F;
+      border-color: rgba(220, 196, 142, 0.25);
+    }
+    html.dark #publishSheet .publish-feature-box li { color: #D4DBD0; }
+    html.dark #publishSheet .publish-cta {
+      background-color: #DCC48E;
+      color: #113D30;
+    }
   </style>
 </head>
 <body id="top">
@@ -1129,6 +1235,113 @@
     </div>
   </div>
 
+  <!-- Upgraded Mobile Customize Editor (Website 9-Step & PDF Multi-Slide Flows) -->
+  <div id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle" class="modal-backdrop fixed inset-0 z-[75] flex items-center justify-center">
+    <div class="editor-shell page-slide-panel max-w-[440px] w-full bg-[#F3EFE6] flex flex-col overflow-hidden shadow-2xl border-x border-[#DCDED3]/70">
+      <!-- Compact Sticky Top Bar (~52px instead of tall stacked chrome) -->
+      <header class="editor-topbar shrink-0 bg-white/95 backdrop-blur-md border-b border-[#E4DCCD] px-3 py-2 flex items-center justify-between gap-2">
+        <button id="editorBackBtn" type="button" aria-label="Close editor" class="editor-back-btn w-8 h-8 rounded-full border border-[#E4DCCD] bg-[#FCFBF8] text-[#232920] flex items-center justify-center shrink-0 hover:bg-[#EFECE5] transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="min-w-0 flex-1">
+          <h2 id="editorTitle" class="font-lora text-[13.5px] font-bold text-[#232920] truncate leading-tight">Simran &amp; Raj</h2>
+          <p id="editorSubtitle" class="text-[10px] text-[#6A6D65] truncate leading-tight">Step 1 of 9 · Coastal Wedding Express</p>
+        </div>
+        <button id="editorPublishBtn" type="button" class="editor-publish-btn px-3 py-1.5 rounded-full bg-[#113D30] text-[#FFF8EE] text-[11px] font-semibold shrink-0 hover:opacity-95 active:scale-95 transition">Publish</button>
+      </header>
+
+      <!-- Slim Gold Progress Bar -->
+      <div class="shrink-0 h-[3px] w-full bg-[#E4DCCD]/65 overflow-hidden">
+        <div id="editorProgressBar" class="h-full bg-[#C6A15B] transition-all duration-300" style="width:11%;"></div>
+      </div>
+
+      <!-- Compact Single-Row Mode Switcher + Guest Save Pill -->
+      <div class="editor-mode-bar shrink-0 bg-[#FCFBF8] border-b border-[#E4DCCD] px-3 py-2 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="editor-seg-wrap inline-grid grid-cols-2 p-0.5 rounded-xl bg-[#EFEBE2] border border-[#E4DCCD] shrink-0">
+            <button id="editorTabEdit" type="button" aria-pressed="true" class="editor-seg-btn px-3 py-1 rounded-lg bg-white text-[#113D30] text-[11px] font-semibold shadow-sm transition">Edit</button>
+            <button id="editorTabPreview" type="button" aria-pressed="false" class="editor-seg-btn px-3 py-1 rounded-lg text-[#6A6D65] text-[11px] font-semibold transition">Preview</button>
+          </div>
+          <button id="editorSavePillBtn" type="button" class="editor-save-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEF3DD] border border-[#DCC48E] text-[10px] font-semibold text-[#7A4F0B] truncate hover:bg-[#FCE8BF] transition">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            <span id="editorSavePillLabel" class="truncate">Save draft · Sign in</span>
+          </button>
+        </div>
+
+        <!-- Single-Line Non-Wrapping Step / Page Pills -->
+        <div id="editorStepRail" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Scrollable Editor / Live Preview Stage -->
+      <div id="editorStage" class="flex-1 overflow-y-auto overscroll-contain px-3 py-3 space-y-3" style="-webkit-overflow-scrolling: touch;"></div>
+
+      <!-- Compact Sticky Bottom Action Bar -->
+      <footer class="editor-footer shrink-0 bg-white/95 backdrop-blur-md border-t border-[#E4DCCD] px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] space-y-1.5">
+        <div class="flex items-center gap-2">
+          <button id="editorPrevBtn" type="button" class="editor-nav-back h-10 px-3.5 rounded-xl border border-[#DFD7C6] bg-[#FCFBF8] text-[#232920] text-[11.5px] font-semibold flex items-center gap-1 shrink-0 hover:bg-[#EFECE5] transition">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <button id="editorNextBtn" type="button" class="editor-nav-next flex-1 h-10 px-4 rounded-xl bg-[#113D30] text-[#FFF8EE] text-[12px] font-semibold flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition shadow-sm truncate">
+            <span id="editorNextLabel" class="truncate">Next: Couple &amp; Families</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[10px] text-[#6A6D65] px-0.5">
+          <span id="editorPriceNote" class="truncate">₹1,599 once · Edit anytime after publishing</span>
+          <a id="editorOfficialLink" href="https://patrikastudio.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#113D30] underline shrink-0">Official Editor &nearr;</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Clean Publish / Export Sheet (fixes close X collision from recording) -->
+  <div id="publishSheet" role="dialog" aria-modal="true" aria-labelledby="publishSheetTitle" class="modal-backdrop fixed inset-0 z-[78] bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="publish-card modal-sheet bg-[#FCFBF8] rounded-t-3xl sm:rounded-3xl max-w-[420px] w-full shadow-2xl border border-[#C6A15B]/50 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+          <span class="w-9 h-9 rounded-full bg-[#FEF3DD] border border-[#DCC48E] text-[#7A4F0B] flex items-center justify-center shrink-0 mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </span>
+          <div class="min-w-0">
+            <h3 id="publishSheetTitle" class="font-lora text-[18px] font-bold text-[#113D30] leading-snug">Publish Your Invite</h3>
+            <p id="publishSheetSub" class="text-[11.5px] text-[#6A6D65] mt-0.5">Choose your personalized web address</p>
+          </div>
+        </div>
+        <button id="closePublishSheetBtn" type="button" aria-label="Close publish sheet" class="publish-close-btn w-8 h-8 rounded-full border border-[#E4DCCD] bg-white text-[#232920] flex items-center justify-center text-lg leading-none shrink-0 hover:bg-[#EFECE5] transition">&times;</button>
+      </div>
+
+      <div id="publishUrlWrap">
+        <label for="publishSlugInput" class="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6A6D65] mb-1.5">Your Wedding URL</label>
+        <div class="publish-url-box flex items-center rounded-xl border border-[#DCC48E] bg-[#FFF8EA] px-3 py-2.5 text-[13px] gap-0.5">
+          <span class="text-[#6A6D65] shrink-0">https://</span>
+          <input id="publishSlugInput" type="text" value="simran-raj" class="min-w-0 flex-1 bg-transparent font-semibold text-[#113D30] focus:outline-none text-[14px]" />
+          <span class="text-[#6A6D65] shrink-0 truncate">.patrikastudio.com</span>
+        </div>
+        <p class="mt-1.5 text-[11px] font-medium text-[#1D6A4A] flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>This address format looks available</span>
+        </p>
+      </div>
+
+      <div class="publish-feature-box rounded-2xl border border-[#DCC48E]/70 bg-[#FFF8EA] p-3.5 space-y-2">
+        <div class="flex items-baseline justify-between gap-2">
+          <span id="publishPlanLabel" class="text-[11.5px] font-semibold text-[#232920]">One-time Lifetime Access</span>
+          <div class="flex items-baseline gap-1.5 tabular-nums">
+            <span id="publishPrice" class="text-[16px] font-bold text-[#113D30]">₹1,599</span>
+            <span id="publishOrigPrice" class="text-[11px] text-[#6A6D65] line-through">₹3,999</span>
+          </div>
+        </div>
+        <ul id="publishFeatureList" class="space-y-1.5 text-[11.5px] text-[#465039]"></ul>
+      </div>
+
+      <a id="publishOfficialBtn" href="https://patrikastudio.com" target="_blank" rel="noopener noreferrer" class="publish-cta w-full h-11 rounded-xl bg-[#113D30] text-[#FFF8EE] text-[12.5px] font-semibold flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition shadow-sm">
+        <span id="publishCtaLabel">Continue to Publish on Patrika Studio</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
   <!-- Bespoke Custom Invite Bottom Sheet -->
   <div id="customModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-sheet bg-[#FCFBF8] rounded-t-3xl sm:rounded-3xl max-w-[440px] w-full overflow-hidden shadow-2xl border border-[#C6A15B]/45 max-h-[90vh] max-h-[90dvh] flex flex-col">
@@ -1358,7 +1571,7 @@
     }
 
     function syncBodyLock() {
-      const anyOpen = ["catalogPageModal", "previewModal", "fullPreviewModal", "customModal", "mobile-nav-drawer", "signInModal"]
+      const anyOpen = ["catalogPageModal", "previewModal", "fullPreviewModal", "editorModal", "publishSheet", "customModal", "mobile-nav-drawer", "signInModal"]
         .some(id => document.getElementById(id).classList.contains("open"));
       document.body.style.overflow = anyOpen ? "hidden" : "";
     }
@@ -1742,7 +1955,7 @@
                 <span class="text-[9px] font-semibold ${isBurgundy ? 'card-disc-prem text-[#7A1F2B]' : 'card-disc-std text-[#465039]'}">${discountPct(t)}% OFF</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 mt-2">
-                <a href="${links.editorUrl}" target="_blank" rel="noopener noreferrer" class="h-8 rounded-lg bg-[#232920] hover:bg-[#465039] text-white text-[10.5px] font-semibold flex items-center justify-center transition">Customize</a>
+                <button type="button" data-action="customize" data-id="${t.id}" class="h-8 rounded-lg bg-[#232920] hover:bg-[#465039] text-white text-[10.5px] font-semibold flex items-center justify-center transition">Customize</button>
                 <button type="button" data-action="preview" data-id="${t.id}" class="h-8 rounded-lg border border-[#6B7745]/45 bg-white hover:bg-[#EEF0E7] text-[#232920] text-[10.5px] font-semibold flex items-center justify-center transition">Preview</button>
               </div>
             </div>
@@ -2033,7 +2246,10 @@
       document.getElementById("fullPreviewFooterTitle").textContent = t.title;
       document.getElementById("fullPreviewFooterPrice").textContent = rupee(t.price);
       document.getElementById("fullPreviewFooterType").textContent = t.formatLabel;
-      document.getElementById("fullPreviewCustomizeBtn").href = links.editorUrl;
+      document.getElementById("fullPreviewCustomizeBtn").onclick = (e) => {
+        e.preventDefault();
+        openEditor(t.id);
+      };
 
       const stage = document.getElementById("fullPreviewStage");
       stage.innerHTML = `
@@ -2101,9 +2317,317 @@
         render();
         showToast(state.likes[t.id] ? "Saved to favourites" : "Removed from favourites");
       };
-      document.getElementById("previewCustomizeBtn").href = links.editorUrl;
+      document.getElementById("previewCustomizeBtn").onclick = (e) => {
+        e.preventDefault();
+        openEditor(t.id);
+      };
       document.getElementById("previewLiveBtn").onclick = () => openFullPreview(t.id);
       document.getElementById("previewModal").classList.add("open");
+      syncBodyLock();
+    }
+
+    const WEB_EDITOR_STEPS = [
+      { key: "opening", short: "Opening", title: "Opening & Welcome", desc: "Entrance card guests see first" },
+      { key: "couple", short: "Couple", title: "Couple & Families", desc: "Names and family blessings" },
+      { key: "story", short: "Story", title: "Our Story", desc: "Short love story highlight" },
+      { key: "events", short: "Events", title: "Ceremony Schedule", desc: "Dates, timings & dress code" },
+      { key: "memories", short: "Photos", title: "Memories & Gallery", desc: "Add couple photo moments" },
+      { key: "venue", short: "Venue", title: "Venue & Travel", desc: "Maps link & stay details" },
+      { key: "rsvp", short: "RSVP", title: "WhatsApp RSVP", desc: "Guest response number" },
+      { key: "guide", short: "Farewell", title: "Guest Guide & Farewell", desc: "Warm closing note" },
+      { key: "countdown", short: "Countdown", title: "Countdown & Music", desc: "Wedding date & soundtrack" }
+    ];
+
+    const editorState = {
+      open: false,
+      templateId: null,
+      mode: "edit",
+      stepIdx: 0,
+      data: {
+        coupleNames: "Simran & Raj",
+        weddingDate: "20 November 2027",
+        entranceBtn: "BEGIN YOUR JOURNEY",
+        musicNote: "Tap to begin your journey with music",
+        headline1: "COASTAL",
+        headline2: "WEDDING EXPRESS",
+        kicker: "A LIFETIME TOGETHER",
+        destination: "Goa",
+        menuHeading: "YOUR JOURNEY, AT A GLANCE",
+        scrollCue: "SCROLL TO EXPLORE ↓",
+        rsvpPhone: "+91 88598 17950",
+        countdownHeading: "DEPARTURE TO FOREVER",
+        countdownSub: "UNTIL OUR NEXT CHAPTER",
+        storyNote: "Two families, one celebration under the stars.",
+        farewellNote: "We can't wait to celebrate with you!",
+        slides: []
+      }
+    };
+
+    function escapeAttr(val) {
+      return String(val ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function slugifyNames(names) {
+      return (names || "patrika-invite").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "our-wedding";
+    }
+
+    function ensurePdfSlides(t) {
+      const count = t.pages || 5;
+      if (editorState.data.slides.length === count) return;
+      const defaults = [
+        ["COVER", "Engagement & Cocktail", "With the blessings of both families"],
+        ["INVITE", "Simran & Raj", "Request the pleasure of your company"],
+        ["VENUE", "The Grand Palace, Udaipur", "( Followed by Dinner )"],
+        ["HALDI & MEHENDI", "18 November 2027", "11:00 AM · Courtyard Lawn"],
+        ["SANGEET NIGHT", "19 November 2027", "7:30 PM · Ballroom Terrace"],
+        ["WEDDING CEREMONY", "20 November 2027", "Muhurtham · 10:15 AM"],
+        ["RSVP", "Kindly Respond", "WhatsApp +91 88598 17950"]
+      ];
+      editorState.data.slides = Array.from({ length: count }, (_, i) => ({
+        title: (defaults[i] || ["EVENT", `Slide ${i + 1}`, "Celebration details"])[0],
+        line1: (defaults[i] || ["EVENT", `Slide ${i + 1}`, "Celebration details"])[1],
+        line2: (defaults[i] || ["EVENT", `Slide ${i + 1}`, "Celebration details"])[2]
+      }));
+    }
+
+    function buildEditorField(fieldKey, label, maxLen, multiline = false, hint = "1 line") {
+      const val = editorState.data[fieldKey] || "";
+      const len = val.length;
+      const inputHtml = multiline
+        ? `<textarea data-editor-field="${fieldKey}" maxlength="${maxLen}" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF8] border border-[#E4DCCD] text-[16px] sm:text-[13.5px] leading-snug focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/55">${escapeAttr(val)}</textarea>`
+        : `<input data-editor-field="${fieldKey}" type="text" maxlength="${maxLen}" value="${escapeAttr(val)}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF8] border border-[#E4DCCD] text-[16px] sm:text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/55" />`;
+      return `
+        <div>
+          <label class="block text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#6A6D65] mb-1">${label}</label>
+          ${inputHtml}
+          <p class="editor-char-count text-[10px] text-[#6A6D65] mt-1 tabular-nums"><span data-editor-count="${fieldKey}">${len}</span>/${maxLen} characters · ${hint}</p>
+        </div>
+      `;
+    }
+
+    function buildWebsiteStepFields(stepKey) {
+      if (stepKey === "opening") {
+        return buildEditorField("entranceBtn", "Entrance button label", 32, false, "1 line")
+          + buildEditorField("musicNote", "Entrance music note", 64, true, "2 lines")
+          + buildEditorField("headline1", "Banner sign line 1", 20, false, "1 line")
+          + buildEditorField("headline2", "Banner sign line 2", 32, false, "1 line");
+      }
+      if (stepKey === "couple") {
+        return buildEditorField("coupleNames", "Couple / Host names", 40, false, "1 line")
+          + buildEditorField("kicker", "Welcome kicker", 48, true, "2 lines");
+      }
+      if (stepKey === "story") {
+        return buildEditorField("storyNote", "Short story highlight", 120, true, "2–3 lines");
+      }
+      if (stepKey === "events") {
+        return buildEditorField("menuHeading", "Schedule heading", 40, false, "1 line")
+          + buildEditorField("scrollCue", "Scroll cue text", 32, false, "1 line");
+      }
+      if (stepKey === "memories") {
+        return `<p class="editor-hint text-[12px] text-[#6A6D65] leading-relaxed">Upload your favorite engagement &amp; pre-wedding photos inside the official editor after publishing your draft.</p>`;
+      }
+      if (stepKey === "venue") {
+        return buildEditorField("destination", "Destination label", 32, false, "1 line")
+          + buildEditorField("menuHeading", "Venue section heading", 40, false, "1 line");
+      }
+      if (stepKey === "rsvp") {
+        return buildEditorField("rsvpPhone", "WhatsApp RSVP number", 20, false, "With country code");
+      }
+      if (stepKey === "guide") {
+        return buildEditorField("farewellNote", "Closing / farewell note", 100, true, "2 lines");
+      }
+      return buildEditorField("weddingDate", "Wedding date & time", 32, false, "Display date")
+        + buildEditorField("countdownHeading", "Countdown heading", 40, false, "1 line")
+        + buildEditorField("countdownSub", "Countdown subheading", 48, false, "1 line");
+    }
+
+    function renderEditor() {
+      const t = TEMPLATES.find(x => x.id === editorState.templateId);
+      if (!t) return;
+      const isPdf = t.format === "pdf";
+      if (isPdf) ensurePdfSlides(t);
+      const total = isPdf ? editorState.data.slides.length : WEB_EDITOR_STEPS.length;
+      if (editorState.stepIdx >= total) editorState.stepIdx = 0;
+
+      const links = getTemplateLinks(t);
+      document.getElementById("editorTitle").textContent = isPdf ? t.title : (editorState.data.coupleNames || t.title);
+      document.getElementById("editorSubtitle").textContent = isPdf
+        ? `Slide ${editorState.stepIdx + 1} of ${total} · PDF Card`
+        : `Step ${editorState.stepIdx + 1} of ${total} · ${t.title}`;
+      document.getElementById("editorPublishBtn").textContent = isPdf ? "Export" : "Publish";
+      document.getElementById("editorProgressBar").style.width = `${Math.round(((editorState.stepIdx + 1) / total) * 100)}%`;
+      document.getElementById("editorPriceNote").textContent = `${rupee(t.price)} once · Edit anytime after publishing`;
+      document.getElementById("editorOfficialLink").href = links.editorUrl;
+      document.getElementById("editorSavePillLabel").textContent = state.signedInUser
+        ? "Saved to account"
+        : "Save draft · Sign in";
+
+      document.getElementById("editorTabEdit").setAttribute("aria-pressed", String(editorState.mode === "edit"));
+      document.getElementById("editorTabPreview").setAttribute("aria-pressed", String(editorState.mode === "preview"));
+
+      const rail = document.getElementById("editorStepRail");
+      if (isPdf) {
+        rail.innerHTML = editorState.data.slides.map((sl, i) => `
+          <button type="button" data-editor-step="${i}" aria-pressed="${i === editorState.stepIdx}" class="editor-step-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition ${i === editorState.stepIdx ? 'bg-[#113D30] border-[#113D30] text-[#FFF8EE]' : 'bg-white border-[#DFD7C6] text-[#465039]'}">
+            ${i + 1} · ${escapeAttr(sl.title)}
+          </button>
+        `).join("");
+      } else {
+        rail.innerHTML = WEB_EDITOR_STEPS.map((st, i) => `
+          <button type="button" data-editor-step="${i}" aria-pressed="${i === editorState.stepIdx}" class="editor-step-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition ${i === editorState.stepIdx ? 'bg-[#113D30] border-[#113D30] text-[#FFF8EE]' : 'bg-white border-[#DFD7C6] text-[#465039]'}">
+            ${i + 1} ${st.short}
+          </button>
+        `).join("");
+      }
+
+      const prevBtn = document.getElementById("editorPrevBtn");
+      prevBtn.disabled = editorState.stepIdx === 0;
+      prevBtn.classList.toggle("opacity-45", editorState.stepIdx === 0);
+
+      const nextLabel = document.getElementById("editorNextLabel");
+      if (editorState.stepIdx >= total - 1) {
+        nextLabel.textContent = isPdf ? "Review & export" : "Review & publish";
+      } else {
+        nextLabel.textContent = isPdf
+          ? `Next: Slide ${editorState.stepIdx + 2}`
+          : `Next: ${WEB_EDITOR_STEPS[editorState.stepIdx + 1].title}`;
+      }
+
+      const stage = document.getElementById("editorStage");
+      if (editorState.mode === "preview") {
+        const slide = isPdf ? editorState.data.slides[editorState.stepIdx] : null;
+        stage.innerHTML = `
+          <div class="rounded-3xl overflow-hidden border-2 border-[#C6A15B]/70 shadow-xl relative aspect-[9/15] max-w-[330px] mx-auto bg-[#113D30]">
+            <img referrerpolicy="no-referrer" src="${t.img}" alt="${escapeAttr(t.title)}" class="w-full h-full object-cover object-top" onerror="handleImgFallback(this)" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/35 flex flex-col justify-between p-4 text-center text-white">
+              <div class="pt-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-black/45 border border-[#DCC48E]/60 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#DCC48E]">
+                  ${isPdf ? escapeAttr(slide.title) : escapeAttr(editorState.data.headline1 + " " + editorState.data.headline2)}
+                </span>
+              </div>
+              <div class="space-y-1.5 pb-1">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-[#DCC48E]">${isPdf ? escapeAttr(slide.line2) : escapeAttr(editorState.data.kicker)}</p>
+                <p class="font-cormorant text-[30px] font-bold leading-none text-[#FFF8EE]">${isPdf ? escapeAttr(slide.line1) : escapeAttr(editorState.data.coupleNames)}</p>
+                <p class="text-[11px] font-medium text-white/90">${isPdf ? `Slide ${editorState.stepIdx + 1} of ${total}` : `${escapeAttr(editorState.data.weddingDate)} · ${escapeAttr(editorState.data.destination)}`}</p>
+                ${isPdf ? "" : `
+                  <div class="mt-2 inline-block px-3 py-1 rounded-full bg-[#DCC48E] text-[#113D30] text-[10px] font-bold tracking-wide">
+                    ${escapeAttr(editorState.data.countdownHeading)}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+          <p class="editor-hint text-center text-[10.5px] text-[#6A6D65]">Live draft preview · Tap <strong>Edit</strong> to tweak details</p>
+        `;
+        return;
+      }
+
+      if (isPdf) {
+        const slide = editorState.data.slides[editorState.stepIdx];
+        stage.innerHTML = `
+          <div class="editor-mini-preview rounded-2xl bg-white border border-[#DCC48E]/70 p-2.5 flex items-center gap-3 shadow-sm">
+            <img referrerpolicy="no-referrer" src="${t.img}" alt="${escapeAttr(t.title)}" class="w-12 h-16 rounded-lg object-cover object-top shrink-0 border border-[#C6A15B]/40" onerror="handleImgFallback(this)" />
+            <div class="min-w-0 flex-1">
+              <span class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#C6A15B]">Live Slide ${editorState.stepIdx + 1}</span>
+              <p id="pdfMiniLine1" class="font-lora text-[13.5px] font-bold text-[#232920] truncate leading-tight mt-0.5">${escapeAttr(slide.line1)}</p>
+              <p id="pdfMiniLine2" class="text-[11px] text-[#6A6D65] truncate">${escapeAttr(slide.line2)}</p>
+            </div>
+            <button type="button" data-editor-switch="preview" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-[#C6A15B]/60 text-[10px] font-semibold text-[#113D30] hover:bg-[#FEF3DD] transition">Full</button>
+          </div>
+          <div class="editor-card rounded-2xl bg-white border border-[#E4DCCD] p-3.5 space-y-3 shadow-sm">
+            <div>
+              <h4 class="font-lora text-[15px] font-bold text-[#232920]">${escapeAttr(slide.title)}</h4>
+              <p class="editor-hint text-[11px] text-[#6A6D65]">Changes update your slide preview immediately.</p>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#6A6D65] mb-1">Slide Heading</label>
+              <input data-pdf-field="title" type="text" maxlength="28" value="${escapeAttr(slide.title)}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF8] border border-[#E4DCCD] text-[16px] sm:text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/55" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#6A6D65] mb-1">Main Text</label>
+              <input data-pdf-field="line1" type="text" maxlength="44" value="${escapeAttr(slide.line1)}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF8] border border-[#E4DCCD] text-[16px] sm:text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/55" />
+              <p class="editor-char-count text-[10px] text-[#6A6D65] mt-1 tabular-nums"><span data-pdf-count="line1">${slide.line1.length}</span>/44 characters</p>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#6A6D65] mb-1">Subtitle / Note</label>
+              <textarea data-pdf-field="line2" rows="2" maxlength="64" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF8] border border-[#E4DCCD] text-[16px] sm:text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/55">${escapeAttr(slide.line2)}</textarea>
+              <p class="editor-char-count text-[10px] text-[#6A6D65] mt-1 tabular-nums"><span data-pdf-count="line2">${slide.line2.length}</span>/64 characters</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const step = WEB_EDITOR_STEPS[editorState.stepIdx];
+      stage.innerHTML = `
+        <div class="editor-card rounded-2xl bg-white border border-[#E4DCCD] p-3.5 space-y-3 shadow-sm">
+          <div class="border-b border-[#EFEBE2] pb-2.5">
+            <span class="text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#C6A15B]">Step ${editorState.stepIdx + 1} of ${total}</span>
+            <h4 class="font-lora text-[16px] font-bold text-[#232920] leading-tight mt-0.5">${step.title}</h4>
+            <p class="editor-hint text-[11px] text-[#6A6D65]">${step.desc}</p>
+          </div>
+          <div class="space-y-3">${buildWebsiteStepFields(step.key)}</div>
+        </div>
+      `;
+    }
+
+    function openEditor(id) {
+      const t = TEMPLATES.find(x => x.id === id);
+      if (!t) return;
+      editorState.open = true;
+      editorState.templateId = id;
+      editorState.mode = "edit";
+      editorState.stepIdx = 0;
+      if (t.format === "websites" || t.format === "limited") {
+        editorState.data.headline1 = t.title.split(" ")[0].toUpperCase();
+        editorState.data.headline2 = t.title.split(" ").slice(1).join(" ").toUpperCase() || "CELEBRATION";
+      } else {
+        editorState.data.slides = [];
+        ensurePdfSlides(t);
+      }
+      renderEditor();
+      document.getElementById("editorModal").classList.add("open");
+      document.getElementById("editorStage").scrollTop = 0;
+      syncBodyLock();
+    }
+
+    function closeEditor() {
+      document.getElementById("editorModal").classList.remove("open");
+      editorState.open = false;
+      syncBodyLock();
+    }
+
+    function openPublishSheet() {
+      const t = TEMPLATES.find(x => x.id === editorState.templateId);
+      if (!t) return;
+      const isPdf = t.format === "pdf";
+      const links = getTemplateLinks(t);
+      document.getElementById("publishSheetTitle").textContent = isPdf ? "Export Your PDF Card" : "Publish Your Wedding Website";
+      document.getElementById("publishSheetSub").textContent = isPdf
+        ? "Download print-ready PDF & PNG slides"
+        : "Choose your personalized web address";
+      document.getElementById("publishUrlWrap").classList.toggle("hidden", isPdf);
+      document.getElementById("publishSlugInput").value = slugifyNames(editorState.data.coupleNames);
+      document.getElementById("publishPlanLabel").textContent = isPdf ? "PDF & PNG Card Suite" : "One-time Lifetime Access";
+      document.getElementById("publishPrice").textContent = rupee(t.price);
+      document.getElementById("publishOrigPrice").textContent = rupee(t.origPrice);
+      const features = isPdf
+        ? ["All illustrated slides ready for print & WhatsApp", "Instant high-resolution PDF & PNG download", "Unlimited edits anytime before sharing"]
+        : ["Custom subdomain (e.g. yournames.patrikastudio.com)", "Unlimited guest RSVPs directly to WhatsApp", "Personalised events, music & Google Maps venues"];
+      document.getElementById("publishFeatureList").innerHTML = features.map(f => `
+        <li class="flex items-start gap-2">
+          <svg class="w-3.5 h-3.5 text-[#1D6A4A] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>${f}</span>
+        </li>
+      `).join("");
+      document.getElementById("publishOfficialBtn").href = links.editorUrl;
+      document.getElementById("publishCtaLabel").textContent = isPdf ? `Export on Patrika Studio (${rupee(t.price)})` : `Pay ${rupee(t.price)} & Publish`;
+      document.getElementById("publishSheet").classList.add("open");
+      syncBodyLock();
+    }
+
+    function closePublishSheet() {
+      document.getElementById("publishSheet").classList.remove("open");
       syncBodyLock();
     }
 
@@ -2673,6 +3197,11 @@
           renderCatalogPage({ resetPageScroll: true, centerChip: true });
           return;
         }
+        if (act === "customize") {
+          e.stopPropagation();
+          openEditor(actEl.getAttribute("data-id"));
+          return;
+        }
         if (act === "preview") {
           e.stopPropagation();
           openPreview(actEl.getAttribute("data-id"));
@@ -2774,6 +3303,55 @@
       if (e.target.id === "fullPreviewModal") closeFullPreview(false);
     });
 
+    document.getElementById("editorBackBtn").addEventListener("click", closeEditor);
+    document.getElementById("editorPublishBtn").addEventListener("click", openPublishSheet);
+    document.getElementById("editorSavePillBtn").addEventListener("click", openSignInModal);
+    document.getElementById("editorTabEdit").addEventListener("click", () => { editorState.mode = "edit"; renderEditor(); });
+    document.getElementById("editorTabPreview").addEventListener("click", () => { editorState.mode = "preview"; renderEditor(); });
+    document.getElementById("editorPrevBtn").addEventListener("click", () => {
+      if (editorState.stepIdx > 0) { editorState.stepIdx -= 1; renderEditor(); document.getElementById("editorStage").scrollTop = 0; }
+    });
+    document.getElementById("editorNextBtn").addEventListener("click", () => {
+      const t = TEMPLATES.find(x => x.id === editorState.templateId);
+      const total = t?.format === "pdf" ? editorState.data.slides.length : WEB_EDITOR_STEPS.length;
+      if (editorState.stepIdx < total - 1) { editorState.stepIdx += 1; renderEditor(); document.getElementById("editorStage").scrollTop = 0; }
+      else openPublishSheet();
+    });
+    document.getElementById("editorStepRail").addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-editor-step]");
+      if (!pill) return;
+      editorState.stepIdx = Number(pill.getAttribute("data-editor-step"));
+      renderEditor();
+      document.getElementById("editorStage").scrollTop = 0;
+    });
+    document.getElementById("editorStage").addEventListener("click", (e) => {
+      const sw = e.target.closest("[data-editor-switch]");
+      if (sw) { editorState.mode = sw.getAttribute("data-editor-switch"); renderEditor(); }
+    });
+    document.getElementById("editorStage").addEventListener("input", (e) => {
+      const wk = e.target.getAttribute("data-editor-field");
+      if (wk) {
+        editorState.data[wk] = e.target.value;
+        const cntEl = document.querySelector(`[data-editor-count="${wk}"]`);
+        if (cntEl) cntEl.textContent = String(e.target.value.length);
+        if (wk === "coupleNames") document.getElementById("editorTitle").textContent = e.target.value || "Your Invite";
+      }
+      const pk = e.target.getAttribute("data-pdf-field");
+      if (pk && editorState.data.slides[editorState.stepIdx]) {
+        editorState.data.slides[editorState.stepIdx][pk] = e.target.value;
+        const cntEl = document.querySelector(`[data-pdf-count="${pk}"]`);
+        if (cntEl) cntEl.textContent = String(e.target.value.length);
+        const mini1 = document.getElementById("pdfMiniLine1");
+        const mini2 = document.getElementById("pdfMiniLine2");
+        if (pk === "line1" && mini1) mini1.textContent = e.target.value;
+        if (pk === "line2" && mini2) mini2.textContent = e.target.value;
+      }
+    });
+    document.getElementById("closePublishSheetBtn").addEventListener("click", closePublishSheet);
+    document.getElementById("publishSheet").addEventListener("click", (e) => {
+      if (e.target.id === "publishSheet") closePublishSheet();
+    });
+
     document.getElementById("closeCustomBtn").addEventListener("click", () => { document.getElementById("customModal").classList.remove("open"); syncBodyLock(); });
     document.getElementById("customModal").addEventListener("click", (e) => {
       if (e.target.id === "customModal") { e.target.classList.remove("open"); syncBodyLock(); }
@@ -2866,8 +3444,10 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      if (document.getElementById("fullPreviewModal").classList.contains("open")) closeFullPreview(false);
+      if (document.getElementById("publishSheet").classList.contains("open")) closePublishSheet();
       else if (document.getElementById("signInModal").classList.contains("open")) { document.getElementById("signInModal").classList.remove("open"); syncBodyLock(); }
+      else if (document.getElementById("editorModal").classList.contains("open")) closeEditor();
+      else if (document.getElementById("fullPreviewModal").classList.contains("open")) closeFullPreview(false);
       else if (document.getElementById("previewModal").classList.contains("open")) { document.getElementById("previewModal").classList.remove("open"); syncBodyLock(); }
       else if (document.getElementById("customModal").classList.contains("open")) { document.getElementById("customModal").classList.remove("open"); syncBodyLock(); }
       else if (document.getElementById("mobile-nav-drawer").classList.contains("open")) setDrawer(false);
